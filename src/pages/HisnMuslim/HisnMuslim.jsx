@@ -6,6 +6,7 @@ import { useCopy, useShare, useToast } from "../../context/ToastContext";
 import { fetchHisnCategory, fetchHisnIndex } from "../../utils/hisn";
 import { stripTashkeel } from "../../utils/quran";
 import "./HisnMuslim.css";
+import { scrollToEl } from "../../utils/scroll";
 
 // نسخة محلية تُستخدم عند انقطاع الإنترنت
 const offline = hisnData.map((c, i) => ({ id: `local-${i}`, title: c.category, items: c.items.map((x) => ({ text: x.text, source: x.source, count: 1 })) }));
@@ -63,7 +64,7 @@ const HisnMuslim = () => {
   // عند اختيار موقف: القفز مباشرة لمكان الأدعية
   const select = (id) => {
     setActiveId(id);
-    setTimeout(() => contentRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+    setTimeout(() => scrollToEl(contentRef.current), 80);
   };
 
   const play = (i) => {

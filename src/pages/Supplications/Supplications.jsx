@@ -119,24 +119,22 @@ const Supplications = () => {
                 {d.parts.map((p) => `${p.full} (${toArabicNumber(p.n)})`).join(" ")}
               </p>
             )}
-            <div className="row row-between">
-              <Link to={`/quran/${d.surahNumber}#ayah-${d.parts[0].n}`} className="chip chip-accent">
-                📖 سورة {d.surah}: {toArabicNumber(d.ref.split(":")[1])}
-              </Link>
-              <span className="row" style={{ gap: 2 }}>
+            <Link to={`/quran/${d.surahNumber}#ayah-${d.parts[0].n}`} className="chip chip-accent dua-ref">
+              📖 سورة {d.surah}: {toArabicNumber(d.ref.split(":")[1])}
+            </Link>
+            <div className="dua-actions">
                 <button type="button" className="btn btn-sm btn-ghost" onClick={() => play(d)}>
                   {playing === d.ref ? "⏸ إيقاف" : "🔊 استماع"}
                 </button>
                 <button type="button" className="btn btn-sm btn-ghost" onClick={() => setShowFull((s) => ({ ...s, [d.ref]: !s[d.ref] }))}>
-                  📄 {showFull[d.ref] ? "إخفاء" : "الآية كاملة"}
+                  📄 {showFull[d.ref] ? "إخفاء" : "الآية"}
                 </button>
                 <button type="button" className="btn btn-sm btn-ghost" onClick={() => copy(`﴿${textOf(d)}﴾ [${d.surah}: ${d.ref.split(":")[1]}]`)}>
                   📋 نسخ
                 </button>
-                <button type="button" className="btn btn-sm btn-ghost" onClick={() => share(`﴿${textOf(d)}﴾\n[سورة ${d.surah}: ${d.ref.split(":")[1]}]`)}>
+                <button type="button" className="btn btn-sm btn-ghost" onClick={() => share(`🤲 ${d.theme}\n﴿${textOf(d)}﴾\n[سورة ${d.surah}: ${d.ref.split(":")[1]}]\n\n— من موقع تلاوة وذكر ${window.location.origin}`)}>
                   📤 مشاركة
                 </button>
-              </span>
             </div>
           </article>
         ))}

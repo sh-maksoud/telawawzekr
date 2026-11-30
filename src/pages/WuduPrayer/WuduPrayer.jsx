@@ -65,7 +65,7 @@ function WuduPrayer() {
     <div className="container container-narrow page">
       <PageHeader />
 
-      <div className="tabs">
+      <div className="tabs sticky-tabs">
         {Object.entries(guides).map(([key, g]) => (
           <button key={key} type="button" className={`tab ${mode === key ? "active" : ""}`} onClick={() => switchMode(key)}>
             {g.icon} {g.title}

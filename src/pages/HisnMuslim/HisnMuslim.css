@@ -12,7 +12,7 @@
 
 .hisn-side {
   position: sticky;
-  top: calc(var(--header-h) + 12px);
+  top: var(--sticky-top);
 }
 
 .hisn-list {

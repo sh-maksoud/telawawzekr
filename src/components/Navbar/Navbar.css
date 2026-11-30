@@ -204,6 +204,14 @@
 }
 
 .drawer-head {
+  position: sticky;
+  top: -12px;
+  z-index: 2;
+  background: var(--surface);
+  margin-inline: -12px;
+  margin-top: -12px;
+  padding-top: 18px !important;
+  padding-inline: 18px !important;
   display: flex;
   justify-content: space-between;
   align-items: center;

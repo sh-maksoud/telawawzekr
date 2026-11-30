@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { findPage, SITE_NAME, sections } from "../../data/routes";
 import { formatGregorian, formatHijri } from "../../utils/hijri";
 import { useRadio } from "../../context/RadioContext";
@@ -34,32 +34,63 @@ export const PageHeader = ({ path, title, desc, icon, children }) => {
   const finalTitle = title || meta.title || SITE_NAME;
   const finalDesc = desc ?? meta.desc;
   const finalIcon = icon || meta.icon || "📖";
+  const ref = useRef(null);
+  const [stuck, setStuck] = useState(false);
 
   useDocumentTitle(finalTitle);
 
+  // عند النزول في الصفحة يظهر شريط صغير ثابت فيه الرجوع والعنوان
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return undefined;
+    const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 64;
+    const obs = new IntersectionObserver(([entry]) => setStuck(!entry.isIntersecting && entry.boundingClientRect.top < headerH), {
+      rootMargin: `-${headerH}px 0px 0px 0px`,
+      threshold: 0,
+    });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("has-mini-header", stuck);
+    return () => document.documentElement.classList.remove("has-mini-header");
+  }, [stuck]);
+
+  const goBack = () => (location.key !== "default" ? navigate(-1) : navigate("/"));
+
   return (
-    <header className="page-header">
-      <div className="page-header-icon" aria-hidden="true">
-        {finalIcon}
-      </div>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div className="breadcrumb">
-          <button
-            type="button"
-            className="back-btn"
-            onClick={() => (location.key !== "default" ? navigate(-1) : navigate("/"))}
-            aria-label="رجوع للصفحة السابقة"
-          >
+    <>
+      <header className="page-header" ref={ref}>
+        <div className="page-header-icon" aria-hidden="true">
+          {finalIcon}
+        </div>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="breadcrumb">
+            <button type="button" className="back-btn" onClick={goBack} aria-label="رجوع للصفحة السابقة">
+              → رجوع
+            </button>
+            <Link to="/">الرئيسية</Link>
+            {meta.section && <> ‹ {meta.section}</>}
+          </div>
+          <h1>{finalTitle}</h1>
+          {finalDesc && <p>{finalDesc}</p>}
+        </div>
+        {children}
+      </header>
+      <div className={`page-mini ${stuck ? "show" : ""}`} aria-hidden={!stuck}>
+        <div className="container page-mini-inner">
+          <button type="button" className="back-btn" onClick={goBack} tabIndex={stuck ? 0 : -1} aria-label="رجوع للصفحة السابقة">
             → رجوع
           </button>
-          <Link to="/">الرئيسية</Link>
-          {meta.section && <> ‹ {meta.section}</>}
+          <span className="page-mini-icon" aria-hidden="true">
+            {finalIcon}
+          </span>
+          <strong className="page-mini-title">{finalTitle}</strong>
+          {meta.section && <span className="page-mini-section">{meta.section}</span>}
         </div>
-        <h1>{finalTitle}</h1>
-        {finalDesc && <p>{finalDesc}</p>}
       </div>
-      {children}
-    </header>
+    </>
   );
 };
 
@@ -69,12 +100,69 @@ export const useDocumentTitle = (title) => {
   }, [title]);
 };
 
-// الرجوع لأعلى الصفحة عند الانتقال بين الصفحات
+// إدارة موضع الصفحة: صفحة جديدة تبدأ من أعلى، والرجوع يعيدك لنفس المكان الذي كنت فيه
+const SCROLL_KEY = "scrollPositions";
+const readPositions = () => {
+  try {
+    return JSON.parse(sessionStorage.getItem(SCROLL_KEY)) || {};
+  } catch {
+    return {};
+  }
+};
+
 export const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const navType = useNavigationType();
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pathname]);
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+  }, []);
+
+  // حفظ موضع الصفحة الحالية أثناء التمرير
+  useEffect(() => {
+    let t;
+    const write = () => {
+      const all = readPositions();
+      all[location.key] = window.scrollY;
+      const keys = Object.keys(all);
+      if (keys.length > 60) delete all[keys[0]];
+      try {
+        sessionStorage.setItem(SCROLL_KEY, JSON.stringify(all));
+      } catch {
+        /* تجاهل */
+      }
+    };
+    const save = () => {
+      clearTimeout(t);
+      t = setTimeout(write, 120);
+    };
+    window.addEventListener("scroll", save, { passive: true });
+    return () => {
+      clearTimeout(t);
+      write(); // حفظ الموضع الأخير قبل مغادرة الصفحة
+      window.removeEventListener("scroll", save);
+    };
+  }, [location.key]);
+
+  useEffect(() => {
+    const target = navType === "POP" ? readPositions()[location.key] : undefined;
+    if (!target) {
+      if (!location.hash) window.scrollTo({ top: 0, behavior: "instant" });
+      return undefined;
+    }
+    // ننتظر حتى تُحمَّل الصفحة ويصبح طولها كافيًا ثم نرجع للموضع
+    let tries = 0;
+    const timer = setInterval(() => {
+      tries += 1;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll >= target - 4 || tries > 40) {
+        window.scrollTo({ top: target, behavior: "instant" });
+        if (Math.abs(window.scrollY - target) < 6 || tries > 40) clearInterval(timer);
+      }
+    }, 75);
+    return () => clearInterval(timer);
+  }, [location.key, navType, location.hash]);
+
   return null;
 };
 

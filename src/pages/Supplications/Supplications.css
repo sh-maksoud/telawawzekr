@@ -30,3 +30,18 @@
   border-radius: var(--radius-sm);
   margin: 0;
 }
+
+.dua-ref { justify-self: start; width: fit-content; }
+.dua-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+.dua-actions .btn {
+  justify-content: center;
+  white-space: nowrap;
+  padding-inline: 4px;
+  font-size: 0.82rem;
+}

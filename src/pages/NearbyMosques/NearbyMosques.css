@@ -29,3 +29,6 @@
 .mosque-icon {
   font-size: 1.6rem;
 }
+
+.mosque-city { display: grid; gap: 6px; margin-top: 12px; }
+.mosque-city label { font-weight: 700; }

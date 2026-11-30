@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { PageHeader } from "../../components/layout/Layout";
-import { distanceKm, getPosition } from "../../utils/prayer";
+import { CITIES, distanceKm, getPosition, getSavedLocation } from "../../utils/prayer";
 import "./NearbyMosques.css";
 
 // البحث عن المساجد من خرائط OpenStreetMap المجانية (بدون مفتاح API)
@@ -64,6 +64,19 @@ const NearbyMosques = () => {
     }
   };
 
+  const searchAt = async (p) => {
+    setError("");
+    try {
+      setState("loading");
+      const list = await fetchMosques(p.lat, p.lng, radius);
+      setMosques(list);
+      setState("done");
+    } catch {
+      setError("خادم الخرائط مشغول حاليًا، حاول بعد قليل أو افتح خرائط جوجل.");
+      setState("error");
+    }
+  };
+
   const googleLink = position
     ? `https://www.google.com/maps/search/مسجد/@${position.lat},${position.lng},15z`
     : "https://www.google.com/maps/search/مسجد+قريب+مني";
@@ -99,7 +112,35 @@ const NearbyMosques = () => {
       </div>
 
       {(state === "locating" || state === "loading") && <div className="spinner" />}
-      {state === "error" && <div className="alert alert-danger">{error}</div>}
+      {state === "error" && <div className="alert">{error}</div>}
+      {(state === "error" || state === "idle") && (
+        <div className="card mosque-city">
+          <label htmlFor="m-city">📍 ابحث حول مدينة بدلًا من موقعك:</label>
+          <select
+            id="m-city"
+            className="select"
+            value=""
+            onChange={(e) => {
+              const v = e.target.value;
+              const saved = getSavedLocation();
+              const c = v === "saved" ? saved : CITIES.find((x) => x.id === v);
+              if (!c) return;
+              const p = { lat: c.lat, lng: c.lng };
+              setPosition(p);
+              searchAt(p);
+            }}
+          >
+            <option value="">— اختر المدينة —</option>
+            <option value="saved">مدينتي المحفوظة ({getSavedLocation().name})</option>
+            {CITIES.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name} ({c.country})
+              </option>
+            ))}
+          </select>
+          <small className="muted">سيتم عرض المساجد حول وسط المدينة.</small>
+        </div>
+      )}
       {state === "idle" && <p className="empty">اضغط زر البحث واسمح للمتصفح بمعرفة موقعك لعرض أقرب المساجد إليك.</p>}
 
       {state === "done" && (

@@ -12,6 +12,9 @@ import { useRadio } from "../../context/RadioContext";
 import { useCopy, useShare, useToast } from "../../context/ToastContext";
 import "./Home.css";
 
+// توقيع يُضاف للنصوص المشاركة
+const SIGN = `\n\n— من موقع تلاوة وذكر ${typeof window !== "undefined" ? window.location.origin : ""}`;
+
 const QUICK = [
   { path: "/quran", icon: "📖", label: "المصحف" },
   { path: "/azkar", icon: "🌅", label: "الأذكار" },
@@ -188,10 +191,10 @@ const DailyAyah = ({ day }) => {
             <Link to={`/quran/${ayah.surahNumber}#ayah-${ayah.number}`} className="btn btn-sm hero-btn">
               📖 في المصحف
             </Link>
-            <button type="button" className="btn btn-sm hero-btn" onClick={() => copy(`${ayah.text} [${ayah.surah}: ${ayah.number}]`)}>
+            <button type="button" className="btn btn-sm hero-btn" onClick={() => copy(`﴿${ayah.text}﴾ [سورة ${ayah.surah}: ${ayah.number}]${ayah.tafsir ? `\n\n📘 التفسير الميسر:\n${ayah.tafsir}` : ""}`)}>
               📋 نسخ
             </button>
-            <button type="button" className="btn btn-sm hero-btn" onClick={() => share(`﴿${ayah.text}﴾\n[سورة ${ayah.surah}: ${ayah.number}]`)}>
+            <button type="button" className="btn btn-sm hero-btn" onClick={() => share(`﴿${ayah.text}﴾\n[سورة ${ayah.surah}: ${ayah.number}]${ayah.tafsir ? `\n\n📘 التفسير الميسر:\n${ayah.tafsir}` : ""}${SIGN}`)}>
               📤 مشاركة
             </button>
           </div>
@@ -278,7 +281,7 @@ const Home = () => {
             <p className="daily-quote">«{hadith.body}»</p>
             {hadith.source && <span className="chip chip-accent">رواه {hadith.source}</span>}
             <p className="daily-note">💡 {hadithExplain}</p>
-            <button type="button" className="btn btn-sm btn-ghost" onClick={() => share(`قال رسول الله ﷺ: «${hadith.body}» (${hadith.source})`)}>
+            <button type="button" className="btn btn-sm btn-ghost" onClick={() => share(`📜 حديث اليوم\nقال رسول الله ﷺ: «${hadith.body}»${hadith.source ? ` (رواه ${hadith.source})` : ""}\n\n💡 ${hadithExplain}${SIGN}`)}>
               📤 مشاركة
             </button>
           </article>
@@ -286,7 +289,7 @@ const Home = () => {
           <article className="daily-card wisdom">
             <span className="daily-label">💡 حكمة اليوم</span>
             <p className="daily-quote">{wisdom}</p>
-            <button type="button" className="btn btn-sm btn-ghost" onClick={() => share(wisdom)}>
+            <button type="button" className="btn btn-sm btn-ghost" onClick={() => share(`💡 حكمة اليوم\n${wisdom}${SIGN}`)}>
               📤 مشاركة
             </button>
           </article>
@@ -305,7 +308,12 @@ const Home = () => {
             >
               {done ? "✅ أنجزت تحدي اليوم" : "☑️ أنجزت التحدي"}
             </button>
-            <small className="muted">🔥 أنجزت {doneDays.length} تحديًا حتى الآن</small>
+            <div className="row row-between" style={{ gap: 6 }}>
+              <small className="muted">🔥 أنجزت {doneDays.length} تحديًا حتى الآن</small>
+              <button type="button" className="btn btn-sm btn-ghost" onClick={() => share(`🎯 تحدي اليوم\n${challenge}\nشاركني التحدي!${SIGN}`)}>
+                📤 مشاركة
+              </button>
+            </div>
           </article>
         </div>
 

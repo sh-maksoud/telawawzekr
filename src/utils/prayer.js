@@ -177,14 +177,23 @@ export const distanceKm = (lat1, lng1, lat2, lng2) => {
 export const getPosition = () =>
   new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
-      reject(new Error("المتصفح لا يدعم تحديد الموقع"));
+      reject(new Error("المتصفح لا يدعم تحديد الموقع، اختر مدينتك من القائمة."));
+      return;
+    }
+    // المتصفحات تمنع تحديد الموقع على الروابط غير الآمنة (مثل فتح الموقع من الموبايل عبر عنوان الشبكة المحلية)
+    if (window.isSecureContext === false) {
+      reject(new Error("تحديد الموقع يعمل فقط على رابط آمن (https)، وسيعمل تلقائيًا بعد رفع الموقع. اختر مدينتك من القائمة الآن."));
       return;
     }
     navigator.geolocation.getCurrentPosition(
       (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
       (err) =>
         reject(
-          new Error(err.code === 1 ? "لم يتم السماح بالوصول إلى الموقع" : "تعذر تحديد الموقع، حاول مرة أخرى")
+          new Error(
+            err.code === 1
+              ? "لم تسمح للمتصفح بمعرفة موقعك. للسماح: اضغط رمز القفل 🔒 بجوار رابط الموقع ← الموقع/Location ← سماح، ثم أعد المحاولة — أو اختر مدينتك من القائمة."
+              : "تعذر تحديد الموقع الآن (تأكد من تشغيل GPS)، حاول مرة أخرى أو اختر مدينتك من القائمة."
+          )
         ),
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 300000 }
     );

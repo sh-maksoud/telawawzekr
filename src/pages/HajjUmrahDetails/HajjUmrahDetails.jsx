@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageHeader } from "../../components/layout/Layout";
+import { SCENES } from "./HajjScenes";
 import "./HajjUmrahDetails.css";
 
 const content = {
@@ -68,7 +69,7 @@ const HajjUmrahDetails = () => {
   return (
     <div className="container container-narrow page">
       <PageHeader />
-      <div className="tabs">
+      <div className="tabs sticky-tabs">
         <button type="button" className={`tab ${active === "umrah" ? "active" : ""}`} onClick={() => setActive("umrah")}>
           🕋 العمرة
         </button>
@@ -97,9 +98,12 @@ const HajjUmrahDetails = () => {
       </article>
 
       <h2 className="section-title">صور توضيحية</h2>
-      <div className="grid grid-2">
-        {c.images.map((img) => (
-          <img key={img.src} src={img.src} alt={img.alt} className="hajj-img" loading="lazy" />
+      <div className="hajj-scenes">
+        {SCENES[active].map(({ C: Scene, title }) => (
+          <figure key={title} className="hajj-scene">
+            <Scene />
+            <figcaption>{title}</figcaption>
+          </figure>
         ))}
       </div>
 

@@ -14,7 +14,7 @@
 }
 
 .booking-form {
-  scroll-margin-top: calc(var(--header-h) + 20px);
+  scroll-margin-top: calc(var(--sticky-top) + 60px + 20px);
 }
 
 .booking-result {

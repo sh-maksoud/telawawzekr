@@ -35,7 +35,7 @@ const RadioPlayer = () => {
           <input className="input" placeholder="ابحث باسم القارئ..." value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
       </div>
-      <div className="tabs">
+      <div className="tabs sticky-tabs">
         {GROUPS.map((g) => (
           <button key={g} type="button" className={`tab ${group === g ? "active" : ""}`} onClick={() => setGroup(g)}>
             {g === "مصر" ? "🇪🇬 قراء مصر" : g === "الحرمين" ? "🕋 أئمة الحرمين" : g === "الخليج" ? "🌴 قراء الخليج" : "الكل"}

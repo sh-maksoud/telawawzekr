@@ -144,7 +144,7 @@ const ReligiousQuestions = () => {
     <div className="container container-narrow page">
       <PageHeader />
 
-      <div className="tabs">
+      <div className="tabs sticky-tabs">
         {categories.map((c) => (
           <button
             key={c}

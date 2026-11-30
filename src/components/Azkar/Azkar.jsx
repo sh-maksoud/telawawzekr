@@ -154,12 +154,6 @@ const Azkar = () => {
   const [fullIdx, setFullIdx] = useState(0);
   const fullRef = useRef(null);
   const full = category.full?.[fullIdx] || category.full?.[0];
-  const playFull = () => {
-    stopAudio();
-    if (radio?.station) radio.stop();
-    document.getElementById("azkar-full")?.scrollIntoView({ behavior: "smooth", block: "center" });
-    fullRef.current?.play().catch(() => toast("تعذر تشغيل التسجيل، تحقق من الاتصال"));
-  };
   const streamActive = radio?.station?.url === category.stream;
 
   return (
@@ -263,11 +257,7 @@ const Azkar = () => {
                       {playing === i ? "⏸ إيقاف" : "🔊 استماع"}
                     </button>
                   )}
-                  {!z.audio && category.full && (
-                    <button type="button" className="btn btn-sm btn-ghost" onClick={playFull} title="هذا الذكر موجود في التسجيل الكامل">
-                      🎧 استماع (التسجيل الكامل)
-                    </button>
-                  )}
+
                   <button type="button" className="btn btn-sm btn-ghost" onClick={() => copy(z.text)}>
                     📋 نسخ
                   </button>

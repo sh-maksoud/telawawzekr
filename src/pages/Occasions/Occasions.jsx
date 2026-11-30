@@ -183,7 +183,7 @@ const Occasions = () => {
         ))}
       </div>
 
-      <div className="tabs occ-tabs">
+      <div className="tabs occ-tabs sticky-tabs">
         {group.items.map(([id, title]) => (
           <button key={id} type="button" className={`tab ${id === current[0] ? "active" : ""}`} onClick={() => setCatId(id)}>
             {title}

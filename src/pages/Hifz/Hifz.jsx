@@ -167,7 +167,7 @@ const Hifz = () => {
         </p>
       </section>
 
-      <div className="tabs" style={{ marginTop: 16 }}>
+      <div className="tabs sticky-tabs" style={{ marginTop: 16 }}>
         {FILTERS.map((f) => (
           <button key={f.id} type="button" className={`tab ${filter === f.id ? "active" : ""}`} onClick={() => setFilter(f.id)}>
             {f.label}

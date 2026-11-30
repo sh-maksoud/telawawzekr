@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { PageHeader } from "../../components/layout/Layout";
-import { distanceKm, getPosition, getSavedLocation } from "../../utils/prayer";
+import { CITIES, distanceKm, getPosition, getSavedLocation } from "../../utils/prayer";
 import "./QiblaDirection.css";
 
 const KAABA = { lat: 21.4225, lng: 39.8262 };
@@ -134,7 +134,29 @@ const QiblaDirection = () => {
             </button>
           )}
         </div>
-        {locError && <p className="alert alert-danger">{locError} — يتم استخدام موقع المدينة المحفوظة ({saved.name}).</p>}
+        {locError && <p className="alert small">{locError}</p>}
+        <div className="qibla-city">
+          <label htmlFor="q-city">أو اختر مدينتك:</label>
+          <select
+            id="q-city"
+            className="select"
+            value=""
+            onChange={(e) => {
+              const c = CITIES.find((x) => x.id === e.target.value);
+              if (c) {
+                setPos({ lat: c.lat, lng: c.lng, label: `${c.name}، ${c.country}` });
+                setLocError("");
+              }
+            }}
+          >
+            <option value="">— اختر من القائمة —</option>
+            {CITIES.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name} ({c.country})
+              </option>
+            ))}
+          </select>
+        </div>
         {compassState === "unsupported" && (
           <p className="alert small">
             جهازك لا يدعم البوصلة في المتصفح. استخدم الزاوية الموضحة: وجّه الشمال ثم استدر باتجاه عقارب الساعة {Math.round(bearing)} درجة.

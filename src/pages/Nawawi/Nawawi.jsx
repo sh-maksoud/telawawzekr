@@ -5,6 +5,7 @@ import { useCopy, useShare } from "../../context/ToastContext";
 import { stripTashkeel, toArabicNumber } from "../../utils/quran";
 import { readStore, useLocalStorage, writeStore } from "../../utils/storage";
 import "./Nawawi.css";
+import { scrollToEl } from "../../utils/scroll";
 
 // نصوص الأربعين النووية من مشروع hadith-api المفتوح (عبر شبكة jsDelivr) مع نسخة احتياطية
 const SOURCES = [
@@ -90,7 +91,7 @@ const Nawawi = () => {
 
   const go = (i) => {
     setCurrent(i);
-    document.getElementById("hadith-view")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToEl("hadith-view");
   };
 
   return (

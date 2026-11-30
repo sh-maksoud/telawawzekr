@@ -7,7 +7,7 @@
 
 .nasheed-player {
   position: sticky;
-  top: calc(var(--header-h) + 12px);
+  top: var(--sticky-top);
 }
 
 .video-wrap {

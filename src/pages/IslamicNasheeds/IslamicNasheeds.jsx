@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { scrollToEl } from "../../utils/scroll";
 import { PageHeader } from "../../components/layout/Layout";
 import { useRadio } from "../../context/RadioContext";
 import "./IslamicNasheeds.css";
@@ -170,7 +171,7 @@ const IslamicNasheeds = () => {
 
   const choose = (n) => {
     playIndex(nasheeds.findIndex((x) => x.id === n.id));
-    document.getElementById("nasheed-player")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToEl("nasheed-player");
   };
   const started = state !== "idle";
 

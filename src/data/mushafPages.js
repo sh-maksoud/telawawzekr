@@ -23,3 +23,27 @@ export const juzAtPage = (page) => {
   for (let i = 0; i < JUZ_START_PAGE.length; i++) if (JUZ_START_PAGE[i] <= page) j = i;
   return j + 1;
 };
+
+// بداية كل جزء [سورة، آية] حسب مصحف المدينة
+export const JUZ_START = [
+  [1, 1], [2, 142], [2, 253], [3, 92], [4, 24], [4, 148], [5, 83], [6, 111], [7, 88], [8, 41],
+  [9, 93], [11, 6], [12, 53], [15, 1], [17, 1], [18, 75], [21, 1], [23, 1], [25, 21], [27, 56],
+  [29, 46], [33, 31], [36, 28], [39, 32], [41, 47], [46, 1], [51, 31], [58, 1], [67, 1], [78, 1],
+];
+
+// ترقيم الآيات من 0 إلى 6235 في المصحف كله
+const SURAH_OFFSET = AYAH_COUNTS.reduce((acc, n, i) => {
+  acc.push(i === 0 ? 0 : acc[i - 1] + AYAH_COUNTS[i - 1]);
+  return acc;
+}, []);
+export const ayahIndex = (s, a) => SURAH_OFFSET[s - 1] + a - 1;
+export const ayahFromIndex = (idx) => {
+  let s = 0;
+  while (s < 113 && SURAH_OFFSET[s + 1] <= idx) s += 1;
+  return [s + 1, idx - SURAH_OFFSET[s] + 1];
+};
+export const juzRange = (j) => {
+  const start = ayahIndex(...JUZ_START[j - 1]);
+  const end = j < 30 ? ayahIndex(...JUZ_START[j]) - 1 : TOTAL_AYAHS - 1;
+  return [start, end];
+};

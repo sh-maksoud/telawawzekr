@@ -1,7 +1,7 @@
 .nawawi-side { display: grid; gap: 8px; align-content: start; }
 .nawawi-count { margin: 0; font-weight: 700; color: var(--primary); }
 .nawawi-list { max-height: 70vh; overflow-y: auto; }
-.nawawi-view { scroll-margin-top: calc(var(--header-h) + 16px); min-width: 0; }
+.nawawi-view { scroll-margin-top: calc(var(--sticky-top) + 60px + 16px); min-width: 0; }
 .hadith-card { display: grid; gap: 12px; border-top: 5px solid var(--accent); }
 .hadith-title { margin: 0; color: var(--primary); font-size: 1.5rem; }
 .hadith-text { margin: 0; font-family: var(--font-zekr); font-size: 1.45rem; line-height: 2.1; }

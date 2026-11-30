@@ -105,7 +105,13 @@ const SurahPage = () => {
     }
   };
 
+  // الضغط على الموضع المحفوظ نفسه يلغيه، والضغط على آية أخرى ينقل العلامة إليها
   const bookmark = (n) => {
+    if (lastRead?.surah === number && lastRead?.ayah === n) {
+      setLastRead(null);
+      toast("تم إلغاء حفظ الموضع");
+      return;
+    }
     setLastRead({ surah: number, name: info?.name || "", ayah: n });
     toast("🔖 تم حفظ موضع القراءة");
   };
@@ -190,7 +196,7 @@ const SurahPage = () => {
                     📘 التفسير
                   </button>
                   <button type="button" className="btn btn-sm btn-ghost" onClick={() => bookmark(a.n)}>
-                    {isMarked ? "🔖 موضع القراءة" : "🔖 حفظ الموضع"}
+                    {isMarked ? "✕ إلغاء الموضع" : "🔖 حفظ الموضع"}
                   </button>
                   <button type="button" className="btn btn-sm btn-ghost" onClick={() => copy(`${a.text} [${info?.name || ""}: ${a.n}]`)}>
                     📋 نسخ

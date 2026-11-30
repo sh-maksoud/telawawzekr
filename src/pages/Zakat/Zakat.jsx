@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useState } from "react";
 import { PageHeader } from "../../components/layout/Layout";
 import { useLocalStorage } from "../../utils/storage";
 import "./Zakat.css";
@@ -5,6 +6,47 @@ import "./Zakat.css";
 const GOLD_NISAB = 85; // جرام ذهب عيار 24
 const SILVER_NISAB = 595; // جرام فضة خالصة
 const RATE = 0.025; // ربع العشر
+
+const OUNCE = 31.1034768; // جرام في الأونصة
+const CURRENCIES = [
+  ["EGP", "جنيه مصري"],
+  ["SAR", "ريال سعودي"],
+  ["AED", "درهم إماراتي"],
+  ["KWD", "دينار كويتي"],
+  ["QAR", "ريال قطري"],
+  ["BHD", "دينار بحريني"],
+  ["OMR", "ريال عماني"],
+  ["JOD", "دينار أردني"],
+  ["MAD", "درهم مغربي"],
+  ["DZD", "دينار جزائري"],
+  ["TND", "دينار تونسي"],
+  ["IQD", "دينار عراقي"],
+  ["USD", "دولار أمريكي"],
+  ["EUR", "يورو"],
+  ["GBP", "جنيه إسترليني"],
+  ["TRY", "ليرة تركية"],
+];
+
+// أسعار الذهب والفضة العالمية لحظيًا (gold-api.com) مع تحويل العملة (open.er-api.com)
+const fetchMetalPrices = async (code) => {
+  const getJson = (u) =>
+    fetch(u, { cache: "no-store" }).then((r) => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  const [gold, silver, fx] = await Promise.all([
+    getJson("https://api.gold-api.com/price/XAU"),
+    getJson("https://api.gold-api.com/price/XAG"),
+    code === "USD" ? Promise.resolve({ rates: { USD: 1 } }) : getJson("https://open.er-api.com/v6/latest/USD"),
+  ]);
+  const rate = fx.rates?.[code];
+  if (!gold?.price || !silver?.price || !rate) throw new Error("bad data");
+  return {
+    gold: (gold.price / OUNCE) * rate,
+    silver: (silver.price / OUNCE) * rate,
+    at: gold.updatedAt || new Date().toISOString(),
+  };
+};
 
 const num = (v) => {
   const n = parseFloat(String(v).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/,/g, ""));
@@ -23,6 +65,8 @@ const FIELDS = [
 const Zakat = () => {
   const [v, setV] = useLocalStorage("zakatInputs", {
     currency: "جنيه",
+    code: "EGP",
+    manual: false,
     goldPrice: "",
     silverPrice: "",
     basis: "gold",
@@ -37,6 +81,35 @@ const Zakat = () => {
     debts: "",
   });
   const set = (k) => (e) => setV({ ...v, [k]: e.target.value });
+  const code = v.code || "EGP";
+  const [live, setLive] = useState({ loading: false, error: false, at: null });
+
+  // تحديث الأسعار تلقائيًا من الإنترنت
+  const refresh = useCallback(
+    async (silent = false) => {
+      setLive((l) => ({ ...l, loading: true, error: false }));
+      try {
+        const p = await fetchMetalPrices(code);
+        setV((cur) => ({
+          ...cur,
+          goldPrice: String(Math.round(p.gold * 100) / 100),
+          silverPrice: String(Math.round(p.silver * 100) / 100),
+          manual: false,
+        }));
+        setLive({ loading: false, error: false, at: p.at });
+      } catch {
+        setLive({ loading: false, error: true, at: null });
+      }
+    },
+    [code, setV]
+  );
+
+  useEffect(() => {
+    if (!v.manual) refresh(true);
+    const t = setInterval(() => !v.manual && refresh(true), 5 * 60 * 1000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [code, v.manual]);
 
   const goldPrice = num(v.goldPrice);
   const silverPrice = num(v.silverPrice);
@@ -62,15 +135,29 @@ const Zakat = () => {
             <div className="grid grid-3">
               <div className="field">
                 <label htmlFor="z-cur">العملة</label>
-                <input id="z-cur" className="input" value={v.currency} onChange={set("currency")} />
+                <select
+                  id="z-cur"
+                  className="select"
+                  value={code}
+                  onChange={(e) => {
+                    const c = CURRENCIES.find((x) => x[0] === e.target.value);
+                    setV({ ...v, code: c[0], currency: c[1], manual: false });
+                  }}
+                >
+                  {CURRENCIES.map(([c, n]) => (
+                    <option key={c} value={c}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
               </div>
               <div className="field">
-                <label htmlFor="z-gp">سعر جرام الذهب عيار 24 اليوم</label>
-                <input id="z-gp" className="input" inputMode="decimal" value={v.goldPrice} onChange={set("goldPrice")} placeholder="مثال: 4500" />
+                <label htmlFor="z-gp">سعر جرام الذهب عيار 24</label>
+                <input id="z-gp" className="input" inputMode="decimal" value={v.goldPrice} onChange={(e) => setV({ ...v, goldPrice: e.target.value, manual: true })} placeholder="مثال: 4500" />
               </div>
               <div className="field">
                 <label htmlFor="z-sp">سعر جرام الفضة اليوم</label>
-                <input id="z-sp" className="input" inputMode="decimal" value={v.silverPrice} onChange={set("silverPrice")} placeholder="اختياري" />
+                <input id="z-sp" className="input" inputMode="decimal" value={v.silverPrice} onChange={(e) => setV({ ...v, silverPrice: e.target.value, manual: true })} placeholder="0" />
               </div>
             </div>
             <div className="tabs" style={{ margin: "12px 0 0" }}>
@@ -81,8 +168,26 @@ const Zakat = () => {
                 النصاب بالفضة (595 جرامًا)
               </button>
             </div>
+            <div className="live-price">
+              {live.loading ? (
+                <span>⏳ جارٍ جلب الأسعار...</span>
+              ) : live.error ? (
+                <span>⚠️ تعذر جلب الأسعار الآن، اكتبها يدويًا أو حاول مرة أخرى.</span>
+              ) : v.manual ? (
+                <span>✍️ تستخدم أسعارًا كتبتها بنفسك.</span>
+              ) : (
+                live.at && (
+                  <span>
+                    🟢 سعر عالمي لحظي • آخر تحديث {new Date(live.at).toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" })}
+                  </span>
+                )
+              )}
+              <button type="button" className="btn btn-sm btn-outline" onClick={() => refresh(false)} disabled={live.loading}>
+                🔄 تحديث الأسعار
+              </button>
+            </div>
             <p className="muted small" style={{ marginBottom: 0 }}>
-              اكتب سعر اليوم من محل الذهب أو موقع موثوق. النصاب بالفضة أحوط للفقراء، وبالذهب أيسر على المزكي.
+              الأسعار المعروضة هي سعر البورصة العالمي محوّلًا لعملتك، وقد يختلف قليلًا عن سعر محلات الذهب؛ ويمكنك تعديله يدويًا. النصاب بالفضة أحوط للفقراء، وبالذهب أيسر على المزكي.
             </p>
           </section>
 

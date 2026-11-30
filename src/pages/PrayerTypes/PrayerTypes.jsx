@@ -2,6 +2,7 @@ import { useState } from "react";
 import { PageHeader } from "../../components/layout/Layout";
 import { useCopy } from "../../context/ToastContext";
 import "./PrayerTypes.css";
+import { scrollToEl } from "../../utils/scroll";
 
 // صفة الصلوات المسنونة وصلوات المناسبات باختصار (على المشهور عند جمهور العلماء)
 const prayers = [
@@ -269,7 +270,7 @@ const PrayerTypes = () => {
               className={`side-item ${i === index ? "active" : ""}`}
               onClick={() => {
                 setIndex(i);
-                setTimeout(() => document.getElementById("prayer-content")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+                setTimeout(() => scrollToEl("prayer-content"), 60);
               }}
             >
               <span className="hisn-num">{i + 1}</span> {x.name}

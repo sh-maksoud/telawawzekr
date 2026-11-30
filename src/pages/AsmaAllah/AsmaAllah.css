@@ -14,7 +14,7 @@
 .asma-today .muted { color: rgba(255, 255, 255, 0.8); }
 .asma-today strong { font-family: var(--font-zekr); font-size: 2rem; }
 .asma-today small { opacity: 0.9; max-width: 200px; }
-.asma-tools { display: grid; grid-template-columns: 1fr auto 220px; gap: 14px; align-items: center; margin-bottom: 16px; }
+.asma-tools { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: center; margin-bottom: 16px; }
 .asma-filter { display: inline-flex; gap: 6px; align-items: center; }
 .asma-progress { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 700; color: var(--primary); }
 .asma-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }

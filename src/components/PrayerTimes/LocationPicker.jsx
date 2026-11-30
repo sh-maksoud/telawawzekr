@@ -54,7 +54,7 @@ const LocationPicker = ({ location, onChange }) => {
       <button type="button" className="btn btn-outline" onClick={useGps} disabled={busy} style={{ alignSelf: "flex-end" }}>
         {busy ? "جاري التحديد..." : "🎯 استخدم موقعي الحالي"}
       </button>
-      {error && <p className="alert alert-danger" style={{ width: "100%", margin: 0 }}>{error}</p>}
+      {error && <p className="alert" style={{ width: "100%", margin: 0 }}>{error}</p>}
     </div>
   );
 };

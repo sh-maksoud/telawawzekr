@@ -82,3 +82,33 @@
   .khatma-layout { grid-template-columns: 1fr; }
   .khatma-surahs { font-size: 1.4rem; }
 }
+
+.khatma-form { display: grid; gap: 12px; margin-top: 16px; }
+.khatma-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.khatma-fields label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.khatma-layout + .khatma-form + .card, .khatma-form + .card { margin-top: 16px; }
+.juz-grid { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 6px; }
+.juz-cell {
+  position: relative;
+  height: 46px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+.juz-fill { position: absolute; inset-inline: 0; bottom: 0; background: color-mix(in srgb, var(--primary) 55%, transparent); }
+.juz-cell.full .juz-fill { background: var(--primary); }
+.juz-num { position: relative; font-weight: 800; font-size: 0.85rem; }
+.juz-cell.full .juz-num { color: #fff; }
+.juz-cell.full { cursor: default; }
+@media (max-width: 820px) {
+  .juz-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .juz-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}

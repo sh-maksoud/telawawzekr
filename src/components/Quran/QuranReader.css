@@ -81,7 +81,7 @@
 /* صفحة السورة */
 .surah-toolbar {
   position: sticky;
-  top: calc(var(--header-h) + 8px);
+  top: var(--sticky-top);
   z-index: 50;
   display: flex;
   flex-wrap: wrap;
@@ -113,7 +113,7 @@
   padding: 14px 10px;
   border-bottom: 1px dashed var(--border);
   border-radius: var(--radius-sm);
-  scroll-margin-top: calc(var(--header-h) + 90px);
+  scroll-margin-top: calc(var(--sticky-top) + 60px + 90px);
   transition: background 0.2s ease;
 }
 
