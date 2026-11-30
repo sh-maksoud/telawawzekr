@@ -1,0 +1,25 @@
+{
+  "name": "تلاوة وذكر",
+  "short_name": "تلاوة وذكر",
+  "description": "المصحف الشريف والأذكار ومواقيت الصلاة والقبلة وإذاعات القرآن الكريم",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f7f5",
+  "theme_color": "#0f7a5a",
+  "categories": ["education", "lifestyle", "books"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "المصحف", "url": "/quran", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "الأذكار", "url": "/azkar", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "مواقيت الصلاة", "url": "/prayer-times", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "السبحة", "url": "/sebha", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,53 @@
+.dua-card {
+  border-inline-start: 4px solid var(--primary);
+}
+
+.dua-card.playing {
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.dua-card .zekr-text {
+  margin-bottom: 10px;
+}
+
+.hisn-side {
+  position: sticky;
+  top: calc(var(--header-h) + 12px);
+}
+
+.hisn-list {
+  position: static;
+  max-height: calc(100vh - var(--header-h) - 110px);
+}
+
+.hisn-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.side-item.active .hisn-num {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 800px) {
+  .hisn-side {
+    position: static;
+  }
+
+  .hisn-list {
+    flex-direction: column;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+
+  .hisn-list .side-item {
+    white-space: normal;
+  }
+}

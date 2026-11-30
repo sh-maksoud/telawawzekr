@@ -1,0 +1,32 @@
+.dua-quran {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 4px solid var(--primary);
+}
+
+.dua-quran .chip:first-child {
+  align-self: flex-start;
+}
+
+.dua-text {
+  flex: 1;
+  font-size: 1.45rem;
+  margin: 0;
+  text-align: center;
+}
+
+.dua-quran.playing {
+  box-shadow: 0 0 0 3px var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.dua-full {
+  font-family: var(--font-quran);
+  font-size: 1.05rem;
+  line-height: 2;
+  background: var(--surface-2);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  margin: 0;
+}

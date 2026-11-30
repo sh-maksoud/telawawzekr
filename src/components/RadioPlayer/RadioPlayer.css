@@ -1,0 +1,69 @@
+.station-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.station-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.station-card:hover {
+  border-color: var(--primary);
+}
+
+.station-card.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.station-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  font-size: 1.3rem;
+}
+
+.station-card.active .station-icon {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.station-name {
+  flex: 1;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.station-action {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--primary);
+  font-size: 0.9rem;
+}
+
+.station-card.active .station-action {
+  background: #fff;
+  color: var(--danger);
+}

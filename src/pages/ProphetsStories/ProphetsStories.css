@@ -1,0 +1,55 @@
+.story {
+  padding: 0;
+  overflow: hidden;
+  align-self: start;
+}
+
+.story-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.story-head strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+.story-head small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.story-toggle {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.story.open {
+  border-color: var(--primary);
+}
+
+.story-body {
+  padding: 0 20px 18px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  line-height: 1.9;
+}

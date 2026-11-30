@@ -1,0 +1,210 @@
+.sebha-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.sebha-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.sebha-dhikr {
+  font-family: var(--font-zekr);
+  font-size: 1.7rem;
+  color: var(--primary);
+  text-align: center;
+  margin: 0;
+}
+
+.sebha-button {
+  position: relative;
+  width: min(280px, 75vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle at 35% 30%, var(--surface), var(--surface-2));
+  box-shadow: var(--shadow), inset 0 0 0 10px var(--surface-2);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease;
+}
+
+.sebha-button.pulse {
+  transform: scale(0.96);
+}
+
+.sebha-button * {
+  pointer-events: none;
+}
+
+.sebha-button svg {
+  position: absolute;
+  inset: 0;
+}
+
+.bead-string {
+  fill: none;
+  stroke: var(--surface-3);
+  stroke-width: 2;
+}
+
+.bead {
+  fill: var(--surface-3);
+  stroke: color-mix(in srgb, var(--text) 12%, transparent);
+  stroke-width: 1;
+  transition: fill 0.15s ease, r 0.15s ease;
+}
+
+.bead.on {
+  fill: var(--primary);
+  stroke: var(--primary-700);
+}
+
+.bead.current {
+  fill: var(--accent);
+  stroke: var(--accent);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 70%, transparent));
+}
+
+.sebha-center {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 6px;
+}
+
+.sebha-count {
+  font-size: 4.2rem;
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.sebha-hint {
+  color: var(--muted);
+  font-weight: 700;
+  direction: ltr;
+}
+
+.dhikr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.dhikr-list .side-item {
+  font-family: var(--font-zekr);
+  font-size: 1.1rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+}
+
+.stats strong {
+  display: block;
+  font-size: 1.8rem;
+  color: var(--primary);
+}
+
+.stats small {
+  color: var(--muted);
+}
+
+@media (max-width: 800px) {
+  .sebha-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.reset-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sebha-modes { justify-content: center; }
+.sebha-toggles { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; font-size: 0.9rem; }
+.sebha-toggles label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.salah-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.salah-step {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 700;
+}
+.salah-step.done { background: var(--primary-soft); color: var(--primary); }
+.salah-step.now { background: var(--primary); color: #fff; }
+.dhikr-row { display: flex; align-items: center; gap: 4px; }
+.dhikr-row .side-item { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dhikr-today {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.side-item.active .dhikr-today { background: rgba(255, 255, 255, 0.25); color: #fff; }
+.add-dhikr { display: flex; gap: 8px; margin-top: 12px; }
+.add-dhikr .input { flex: 1; min-width: 0; }
+.week-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  height: 130px;
+  margin-top: 16px;
+  align-items: end;
+}
+.week-bar { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px; }
+.week-fill { width: 100%; max-width: 28px; min-height: 3px; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--primary) 45%, var(--surface-2)); }
+.week-bar.today .week-fill { background: var(--primary); }
+.week-val { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+.week-label { font-size: 0.7rem; color: var(--muted); }
+.week-bar.today .week-label { color: var(--primary); font-weight: 800; }
+.top-today { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 4px; }
+.top-today li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: var(--radius-sm); background: var(--surface-2); font-family: var(--font-zekr); }
+.top-today strong { font-family: var(--font-ui); color: var(--primary); }
+.sebha-focus {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 20px;
+}
+.sebha-focus .sebha-button { width: min(380px, 85vw); }
+.focus-close { position: absolute; top: 16px; left: 16px; }

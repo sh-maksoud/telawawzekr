@@ -1,0 +1,103 @@
+.prayer-type-title {
+  color: var(--primary);
+  font-size: 1.4rem;
+}
+
+.prayer-type-summary {
+  font-size: 1.1rem;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+}
+
+.prayer-points {
+  padding-inline-start: 22px;
+  margin: 0;
+}
+
+.prayer-points li {
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+}
+
+.prayer-points li::marker {
+  color: var(--accent);
+}
+
+.prayer-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+}
+
+.prayer-point p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.9;
+}
+
+.step-num {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+}
+
+.rawatib th,
+.rawatib td {
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.rawatib thead th {
+  background: var(--primary);
+  color: #fff;
+}
+
+.rawatib tbody tr:nth-child(even) {
+  background: var(--surface-2);
+}
+
+.rawatib tbody tr:last-child {
+  font-weight: 800;
+  background: var(--accent-soft);
+}
+
+.prayer-dua {
+  border-inline-start-color: var(--accent);
+}
+
+.hisn-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.side-item.active .hisn-num {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* القائمة عمودية على الجوال مثل حصن المسلم */
+@media (max-width: 800px) {
+  .prayer-side {
+    flex-direction: column;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  .prayer-side .side-item {
+    white-space: normal;
+  }
+}

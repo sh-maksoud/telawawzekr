@@ -1,0 +1,399 @@
+/* ========== الواجهة الرئيسية ========== */
+.hero {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--primary-700) 70%, #000) 0%, var(--primary-600) 55%, var(--primary) 100%);
+  color: #fff;
+  padding-block: 32px 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  left: -120px;
+  top: -160px;
+  border: 60px solid rgba(255, 217, 119, 0.06);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-greeting {
+  color: #ffd977;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.hero h1 span {
+  color: #ffd977;
+}
+
+.hero-date {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.hero-date strong {
+  font-size: 1.15rem;
+}
+
+.hero-date span {
+  opacity: 0.8;
+  font-size: 0.95rem;
+}
+
+.hero-actions {
+  margin-top: 18px;
+}
+
+.hero-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.hero-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* بطاقة الصلاة القادمة */
+.prayer-widget {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  backdrop-filter: blur(6px);
+}
+
+.widget-chip {
+  font-size: 0.85rem;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.widget-link {
+  color: #ffd977;
+  font-size: 0.85rem;
+}
+
+.next-prayer-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 0 14px;
+}
+
+.next-prayer-main span:first-child {
+  opacity: 0.85;
+}
+
+.next-prayer-main strong {
+  font-size: 1.35rem;
+}
+
+.countdown {
+  font-size: 2.6rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+  direction: ltr;
+  color: #ffd977;
+  line-height: 1.2;
+}
+
+.mini-times {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.mini-time {
+  text-align: center;
+  padding: 6px 2px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08);
+  line-height: 1.4;
+}
+
+.mini-time small {
+  display: block;
+  opacity: 0.8;
+  font-size: 0.75rem;
+}
+
+.mini-time b {
+  font-size: 0.8rem;
+}
+
+.mini-time.current {
+  background: #ffd977;
+  color: var(--primary-700);
+}
+
+/* الوصول السريع (يطفو فوق نهاية الواجهة) */
+.quick-grid {
+  position: relative;
+  z-index: 2;
+  margin-top: -40px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: background 0.15s ease;
+}
+
+.quick-item:hover {
+  background: var(--surface-2);
+}
+
+.quick-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  font-size: 1.5rem;
+}
+
+/* زاد اليوم */
+.daily-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 24px 0 14px;
+}
+
+.daily-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.ayah-banner {
+  position: relative;
+  padding: 24px clamp(18px, 4vw, 40px);
+  border-radius: var(--radius-lg);
+  color: #fff;
+  background: radial-gradient(circle at 15% 20%, rgba(255, 217, 119, 0.15), transparent 40%), linear-gradient(135deg, var(--primary-700), var(--primary));
+  box-shadow: var(--shadow);
+  border: 2px solid rgba(216, 178, 90, 0.6);
+  outline: 1px solid rgba(216, 178, 90, 0.35);
+  outline-offset: -10px;
+  margin-bottom: 18px;
+}
+
+.ayah-banner-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: #ffd977;
+}
+
+.ayah-ref {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.ayah-banner-text {
+  font-family: var(--font-quran);
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  line-height: 2.2;
+  text-align: center;
+  margin: 18px 0 12px;
+}
+
+.ayah-banner-tafsir {
+  font-size: 0.98rem;
+  line-height: 1.9;
+  opacity: 0.92;
+  max-width: 900px;
+  margin: 0 auto 14px;
+  text-align: center;
+}
+
+.ayah-actions {
+  justify-content: center;
+}
+
+.daily-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.daily-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.daily-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 5px;
+}
+
+.daily-card.hadith::before {
+  background: var(--primary);
+}
+
+.daily-card.wisdom::before {
+  background: var(--accent);
+}
+
+.daily-card.challenge::before {
+  background: #3b82c4;
+}
+
+.daily-card.hadith .daily-label {
+  color: var(--primary);
+}
+
+.daily-card.wisdom .daily-label {
+  color: var(--accent);
+}
+
+.daily-card.challenge .daily-label {
+  color: #3b82c4;
+}
+
+.daily-quote {
+  font-family: var(--font-zekr);
+  font-size: 1.3rem;
+  line-height: 1.9;
+  margin: 0;
+  flex: 1;
+}
+
+.daily-note {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.daily-card .btn-ghost {
+  align-self: flex-end;
+}
+
+.daily-card.challenge .btn {
+  align-self: stretch;
+}
+
+.daily-card.challenge.done {
+  background: var(--primary-soft);
+}
+
+/* بطاقات الأقسام */
+.feature-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.feature-card strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.feature-card small {
+  display: block;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 2px;
+}
+
+@media (max-width: 980px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .mini-times {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .countdown {
+    font-size: 2rem;
+  }
+
+  .quick-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.25rem;
+  }
+
+  .quick-item {
+    font-size: 0.78rem;
+  }
+}

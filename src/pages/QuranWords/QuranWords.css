@@ -1,0 +1,69 @@
+.word-of-day {
+  text-align: center;
+}
+
+.word {
+  font-family: var(--font-quran);
+  font-size: 1.9rem;
+  color: var(--primary);
+  margin: 4px 0;
+}
+
+.word-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.word-card .word {
+  font-size: 1.6rem;
+}
+
+.word-card .meaning {
+  flex: 1;
+}
+
+.search-big {
+  min-height: 54px;
+  font-size: 1.1rem;
+}
+
+.quran-search {
+  margin-bottom: 20px;
+}
+
+.search-results-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.search-results-list li {
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.search-results-list li:last-child {
+  border-bottom: none;
+}
+
+.search-ayah {
+  font-family: var(--font-quran);
+  font-size: 1.35rem;
+  line-height: 2;
+  margin: 0 0 6px;
+}
+
+.search-ayah mark {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+.tafsir-inline {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border-inline-start: 4px solid var(--primary);
+}

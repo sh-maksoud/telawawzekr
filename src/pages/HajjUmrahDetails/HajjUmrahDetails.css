@@ -1,0 +1,69 @@
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  position: relative;
+}
+
+.timeline li {
+  display: flex;
+  gap: 14px;
+  padding-bottom: 18px;
+  position: relative;
+}
+
+.timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 36px;
+  bottom: 0;
+  inset-inline-start: 17px;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline-dot {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+  z-index: 1;
+}
+
+.timeline h3 {
+  font-size: 1.1rem;
+  color: var(--primary);
+  margin: 4px 0;
+}
+
+.timeline p {
+  margin: 0;
+}
+
+.hajj-img {
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.video-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+}
+
+.video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

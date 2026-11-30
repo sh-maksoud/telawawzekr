@@ -1,0 +1,63 @@
+.asma-hero { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin-bottom: 16px; }
+.asma-hadith { margin: 0; line-height: 2; font-size: 1.05rem; }
+.asma-today {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 190px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--primary-700), var(--primary));
+  color: #fff;
+  text-align: center;
+}
+.asma-today .muted { color: rgba(255, 255, 255, 0.8); }
+.asma-today strong { font-family: var(--font-zekr); font-size: 2rem; }
+.asma-today small { opacity: 0.9; max-width: 200px; }
+.asma-tools { display: grid; grid-template-columns: 1fr auto 220px; gap: 14px; align-items: center; margin-bottom: 16px; }
+.asma-filter { display: inline-flex; gap: 6px; align-items: center; }
+.asma-progress { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 700; color: var(--primary); }
+.asma-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.asma-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.asma-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+.asma-card.done { border-color: color-mix(in srgb, var(--primary) 60%, transparent); background: var(--primary-soft); }
+.asma-main {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 18px 14px 10px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  flex: 1;
+}
+.asma-num {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 10px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+.asma-name { font-family: var(--font-zekr); font-size: 1.8rem; color: var(--primary); line-height: 1.4; }
+.asma-meaning { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+.asma-actions { display: flex; justify-content: center; gap: 6px; padding: 0 10px 12px; }
+@media (max-width: 760px) {
+  .asma-hero { grid-template-columns: 1fr; }
+  .asma-tools { grid-template-columns: 1fr; }
+  .asma-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .asma-name { font-size: 1.4rem; }
+  .asma-meaning { font-size: 0.8rem; }
+}

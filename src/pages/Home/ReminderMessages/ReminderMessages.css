@@ -1,0 +1,25 @@
+.reminder {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  min-height: 56px;
+}
+
+.reminder-text {
+  margin: 0;
+  font-family: var(--font-zekr);
+  font-size: 1.2rem;
+  animation: reminder-fade 0.6s ease;
+}
+
+@keyframes reminder-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

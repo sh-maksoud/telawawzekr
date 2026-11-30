@@ -1,0 +1,103 @@
+.location-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.next-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  background: linear-gradient(135deg, var(--primary-700), var(--primary));
+  color: #fff;
+  border: none;
+  margin-bottom: 16px;
+}
+
+.next-card strong {
+  font-size: 1.4rem;
+}
+
+.big-countdown {
+  font-size: 2.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 3px;
+  direction: ltr;
+  color: #ffd977;
+}
+
+.prayer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prayer-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+}
+
+.prayer-row.current {
+  border: 2px solid var(--primary);
+  background: var(--primary-soft);
+}
+
+.prayer-row.sunrise {
+  opacity: 0.75;
+}
+
+.prayer-icon {
+  font-size: 1.5rem;
+}
+
+.prayer-name {
+  flex: 1;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.prayer-time {
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.extra-time {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.alerts-card { margin-top: 16px; display: grid; gap: 12px; }
+.alerts-body { display: grid; gap: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.alerts-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.alerts-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.switch {
+  position: relative;
+  width: 54px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 0;
+  background: var(--surface-3);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.switch span {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: inset-inline-start 0.2s ease;
+}
+.switch.on { background: var(--primary); }
+.switch.on span { inset-inline-start: 27px; }

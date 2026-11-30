@@ -1,0 +1,36 @@
+.fasting-status {
+  margin-bottom: 16px;
+  border-inline-start: 6px solid var(--muted);
+}
+
+.fasting-status h2 {
+  margin: 4px 0 8px;
+  font-size: 1.35rem;
+}
+
+.fasting-status ul {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.fasting-status.sunnah {
+  border-inline-start-color: var(--primary);
+}
+
+.fasting-status.sunnah h2 {
+  color: var(--primary);
+}
+
+.fasting-status.ramadan {
+  border-inline-start-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.fasting-status.forbidden {
+  border-inline-start-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.fasting-status.forbidden h2 {
+  color: var(--danger);
+}

@@ -1,0 +1,77 @@
+.program-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.program-card small {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.program-icon {
+  font-size: 2rem;
+}
+
+.booking-form {
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+.booking-result {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+}
+
+.booking-result pre {
+  white-space: pre-wrap;
+  font-family: inherit;
+  background: var(--surface);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.booking-intro p { font-size: 1.05rem; line-height: 1.9; margin-top: 0; }
+.booking-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.booking-feature {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.booking-feature span { font-size: 1.6rem; }
+.booking-feature small { color: var(--muted); line-height: 1.6; }
+.program-who { font-size: 0.85rem; color: var(--primary); }
+.program-points { margin: 4px 0 0; padding-inline-start: 18px; font-size: 0.88rem; line-height: 1.8; color: var(--text); }
+.program-cta { margin-top: auto; font-weight: 700; color: var(--accent); font-size: 0.9rem; }
+.booking-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.booking-steps li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.booking-steps strong { display: block; }
+.booking-steps small { color: var(--muted); line-height: 1.6; }
+.booking-step-num {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+}
+.booking-sub { margin: 20px 0 8px; color: var(--primary); font-size: 1.05rem; }
+.booking-faq { display: grid; gap: 10px; }
+.booking-faq details { padding: 14px 18px; }
+.booking-faq summary { cursor: pointer; font-weight: 700; color: var(--primary); }
+.booking-faq details p { margin: 10px 0 0; line-height: 1.8; }

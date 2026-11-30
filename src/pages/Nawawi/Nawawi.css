@@ -1,0 +1,16 @@
+.nawawi-side { display: grid; gap: 8px; align-content: start; }
+.nawawi-count { margin: 0; font-weight: 700; color: var(--primary); }
+.nawawi-list { max-height: 70vh; overflow-y: auto; }
+.nawawi-view { scroll-margin-top: calc(var(--header-h) + 16px); min-width: 0; }
+.hadith-card { display: grid; gap: 12px; border-top: 5px solid var(--accent); }
+.hadith-title { margin: 0; color: var(--primary); font-size: 1.5rem; }
+.hadith-text { margin: 0; font-family: var(--font-zekr); font-size: 1.45rem; line-height: 2.1; }
+.hadith-source { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.hadith-lesson { padding: 12px 16px; border-radius: var(--radius-sm); background: var(--primary-soft); border-inline-start: 4px solid var(--primary); }
+.hadith-lesson strong { color: var(--primary); }
+.hadith-lesson p { margin: 6px 0 0; line-height: 1.9; }
+.hadith-actions { gap: 6px; }
+@media (max-width: 760px) {
+  .nawawi-list { max-height: 260px; }
+  .hadith-text { font-size: 1.25rem; }
+}

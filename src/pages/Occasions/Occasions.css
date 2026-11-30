@@ -1,0 +1,24 @@
+.occ-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.occ-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: start;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.occ-group span { font-size: 1.4rem; }
+.occ-group:hover { border-color: var(--primary); }
+.occ-group.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+.occ-tabs { margin-bottom: 16px; }
+@media (max-width: 600px) {
+  .occ-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .occ-group { padding: 10px; font-size: 0.9rem; }
+}

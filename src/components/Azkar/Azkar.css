@@ -1,0 +1,84 @@
+.azkar-summary {
+  margin-bottom: 16px;
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  z-index: 40;
+}
+
+.azkar-cat-title {
+  font-size: 1.2rem;
+  margin: 0;
+  color: var(--primary);
+}
+
+.azkar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.zekr-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 18px 12px;
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: calc(var(--header-h) + 140px);
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.zekr-card.complete {
+  background: var(--primary-soft);
+  opacity: 0.75;
+}
+
+.zekr-card .zekr-text {
+  margin: 0 0 10px;
+}
+
+.zekr-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.counter-btn {
+  min-width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: var(--primary);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.1s ease;
+}
+
+.counter-btn:active {
+  transform: scale(0.92);
+}
+
+.counter-btn.done {
+  background: var(--accent);
+  cursor: default;
+}
+
+.zekr-card.playing {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.zekr-footer {
+  flex-wrap: wrap;
+}
+
+.azkar-full { margin-top: 12px; display: grid; gap: 10px; }
+.azkar-full-audio { width: 100%; }
