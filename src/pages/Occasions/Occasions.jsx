@@ -5,6 +5,7 @@ import { useCopy, useShare, useToast } from "../../context/ToastContext";
 import { fetchHisnCategory } from "../../utils/hisn";
 import { useLocalStorage } from "../../utils/storage";
 import "./Occasions.css";
+import { scrollToEl } from "../../utils/scroll";
 
 // أذكار وأدعية المناسبات مرتبة في مجموعات، والنصوص والتسجيلات من كتاب حصن المسلم
 const GROUPS = [
@@ -174,24 +175,41 @@ const Occasions = () => {
     <div className="container page">
       <PageHeader />
 
-      <div className="occ-groups">
+      <div className="occ-groups" role="tablist" aria-label="المجموعات">
         {GROUPS.map((g) => (
-          <button key={g.id} type="button" className={`occ-group ${g.id === group.id ? "active" : ""}`} onClick={() => chooseGroup(g)}>
-            <span>{g.icon}</span>
-            {g.title}
+          <button
+            key={g.id}
+            type="button"
+            role="tab"
+            aria-selected={g.id === group.id}
+            className={`occ-group ${g.id === group.id ? "active" : ""}`}
+            onClick={() => chooseGroup(g)}
+          >
+            <span className="occ-group-icon">{g.icon}</span>
+            <span className="occ-group-title">{g.title}</span>
           </button>
         ))}
       </div>
 
-      <div className="tabs occ-tabs sticky-tabs">
-        {group.items.map(([id, title]) => (
-          <button key={id} type="button" className={`tab ${id === current[0] ? "active" : ""}`} onClick={() => setCatId(id)}>
-            {title}
-          </button>
-        ))}
-      </div>
+      <div className="split occ-split">
+        <nav className="side-list occ-list" aria-label={group.title}>
+          {group.items.map(([id, title], i) => (
+            <button
+              key={id}
+              type="button"
+              className={`side-item ${id === current[0] ? "active" : ""}`}
+              onClick={() => {
+                setCatId(id);
+                if (window.innerWidth < 760) setTimeout(() => scrollToEl("occ-content"), 50);
+              }}
+            >
+              <span className="hisn-num">{i + 1}</span>
+              {title}
+            </button>
+          ))}
+        </nav>
 
-      <section className="stack">
+      <section className="stack" id="occ-content">
         <h2 className="card-title" style={{ fontSize: "1.25rem" }}>
           {group.icon} {current[1]}
         </h2>
@@ -227,6 +245,7 @@ const Occasions = () => {
         ))}
         <audio ref={audioRef} onEnded={() => setPlaying(null)} preload="none" hidden />
       </section>
+      </div>
 
       <p className="muted small center" style={{ marginTop: 20 }}>
         النصوص والتسجيلات من كتاب حصن المسلم (hisnmuslim.com)، ولباقي المواقف افتح صفحة «حصن المسلم».

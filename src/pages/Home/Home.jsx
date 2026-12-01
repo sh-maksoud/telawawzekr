@@ -15,16 +15,6 @@ import "./Home.css";
 // توقيع يُضاف للنصوص المشاركة
 const SIGN = `\n\n— من موقع تلاوة وذكر ${typeof window !== "undefined" ? window.location.origin : ""}`;
 
-const QUICK = [
-  { path: "/quran", icon: "📖", label: "المصحف" },
-  { path: "/azkar", icon: "🌅", label: "الأذكار" },
-  { path: "/prayer-times", icon: "🕌", label: "المواقيت" },
-  { path: "/qibla-direction", icon: "🧭", label: "القبلة" },
-  { path: "/sebha", icon: "📿", label: "السبحة" },
-  { path: "/radio", icon: "📻", label: "الإذاعة" },
-  { path: "/hisn-muslim", icon: "🛡️", label: "حصن المسلم" },
-  { path: "/hijri-calendar", icon: "📅", label: "التقويم" },
-];
 
 const greeting = () => {
   const h = new Date().getHours();
@@ -254,18 +244,7 @@ const Home = () => {
         </div>
       </section>
 
-      <div className="container">
-        <nav className="quick-grid" aria-label="وصول سريع">
-          {QUICK.map((q) => (
-            <Link key={q.path} to={q.path} className="quick-item">
-              <span className="quick-icon">{q.icon}</span>
-              <span>{q.label}</span>
-            </Link>
-          ))}
-        </nav>
-      </div>
-
-      <div className="container page" style={{ paddingTop: 8 }}>
+      <div className="container page">
         <div className="daily-head">
           <h2 className="section-title" style={{ margin: 0 }}>
             🌙 زادك اليوم
@@ -317,18 +296,29 @@ const Home = () => {
           </article>
         </div>
 
-        {sections.map((s) => (
-          <section key={s.id}>
-            <h2 className="section-title">
-              {s.icon} {s.title}
-            </h2>
-            <div className="grid grid-3">
+        {sections.map((s, si) => (
+          <section key={s.id} className={`home-section tone-${si % 4}`}>
+            <div className="home-section-head">
+              <span className="home-section-icon" aria-hidden="true">
+                {s.icon}
+              </span>
+              <h2>{s.title}</h2>
+              <span className="home-section-count">{s.items.length} أقسام</span>
+            </div>
+            <div className="feature-grid">
               {s.items.map((item) => (
-                <Link key={item.path} to={item.path} className="card card-link feature-card">
-                  <span className="feature-icon">{item.icon}</span>
-                  <span>
+                <Link key={item.path} to={item.path} className="feature-card">
+                  <span className="feature-card-icon" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                  <span className="feature-card-text">
                     <strong>{item.title}</strong>
                     <small>{item.desc}</small>
+                  </span>
+                  <span className="feature-card-go" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M15 5l-7 7 7 7" />
+                    </svg>
                   </span>
                 </Link>
               ))}

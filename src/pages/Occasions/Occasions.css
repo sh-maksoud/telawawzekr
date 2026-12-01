@@ -1,24 +1,64 @@
-.occ-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+/* مجموعات المناسبات: صف أفقي من البطاقات */
+.occ-groups {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
 .occ-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 14px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  min-height: 96px;
+  padding: 12px 6px;
   border-radius: var(--radius);
   border: 2px solid var(--border);
   background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-weight: 700;
   cursor: pointer;
-  text-align: start;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
-.occ-group span { font-size: 1.4rem; }
-.occ-group:hover { border-color: var(--primary); }
-.occ-group.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
-.occ-tabs { margin-bottom: 16px; }
-@media (max-width: 600px) {
-  .occ-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .occ-group { padding: 10px; font-size: 0.9rem; }
+.occ-group:hover { border-color: var(--primary); transform: translateY(-2px); }
+.occ-group.active {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, var(--primary-700), var(--primary));
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.occ-group-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-size: 1.5rem;
+}
+.occ-group.active .occ-group-icon { background: rgba(255, 255, 255, 0.18); }
+.occ-group-title { font-size: 0.85rem; font-weight: 700; line-height: 1.4; }
+#occ-content { min-width: 0; scroll-margin-top: calc(var(--sticky-top) + 70px); }
+
+@media (max-width: 1000px) {
+  .occ-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  /* على الموبايل: شريط أفقي يُسحب بالإصبع */
+  .occ-groups {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scrollbar-width: none;
+  }
+  .occ-groups::-webkit-scrollbar { display: none; }
+  .occ-group { flex: 0 0 82px; min-height: 80px; padding: 8px 4px; gap: 4px; scroll-snap-align: start; }
+  .occ-group-icon { width: 38px; height: 38px; font-size: 1.25rem; }
+  .occ-group-title { font-size: 0.75rem; }
+  .occ-list { max-height: 230px !important; }
+  .occ-list .side-item { padding-block: 8px; }
 }

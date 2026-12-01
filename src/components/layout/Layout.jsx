@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useNavigationType } from "react-router-dom";
-import { findPage, SITE_NAME, sections } from "../../data/routes";
+import { findPage, SITE_NAME } from "../../data/routes";
 import { formatGregorian, formatHijri } from "../../utils/hijri";
 import { useRadio } from "../../context/RadioContext";
 import "./Layout.css";
@@ -259,18 +259,6 @@ export const Footer = () => (
             موقع إسلامي شامل للقرآن الكريم والأذكار ومواقيت الصلاة، صدقة جارية لروح الأستاذ عبد المقصود محمد رشاد وموتى المسلمين.
           </p>
         </div>
-        {sections.slice(0, 3).map((s) => (
-          <div key={s.id}>
-            <h4>{s.title}</h4>
-            <ul>
-              {s.items.slice(0, 4).map((i) => (
-                <li key={i.path}>
-                  <Link to={i.path}>{i.title}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
       </div>
       <div className="footer-bottom">
         <span>جميع الحقوق محفوظة © {new Date().getFullYear()} تلاوة وذكر</span>

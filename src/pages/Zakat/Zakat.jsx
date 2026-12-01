@@ -186,6 +186,26 @@ const Zakat = () => {
                 🔄 تحديث الأسعار
               </button>
             </div>
+            {goldPrice > 0 && (
+              <div className="karat-grid">
+                {[
+                  ["عيار 24", goldPrice],
+                  ["عيار 22", (goldPrice * 22) / 24],
+                  ["عيار 21", (goldPrice * 21) / 24],
+                  ["عيار 18", (goldPrice * 18) / 24],
+                  ["الجنيه الذهب", ((goldPrice * 21) / 24) * 8],
+                  ["الأونصة", goldPrice * OUNCE],
+                  ["فضة (جرام)", silverPrice],
+                ].map(([label, val]) =>
+                  val > 0 ? (
+                    <div key={label} className="karat-item">
+                      <small>{label}</small>
+                      <strong>{money(val, v.currency)}</strong>
+                    </div>
+                  ) : null
+                )}
+              </div>
+            )}
             <p className="muted small" style={{ marginBottom: 0 }}>
               الأسعار المعروضة هي سعر البورصة العالمي محوّلًا لعملتك، وقد يختلف قليلًا عن سعر محلات الذهب؛ ويمكنك تعديله يدويًا. النصاب بالفضة أحوط للفقراء، وبالذهب أيسر على المزكي.
             </p>

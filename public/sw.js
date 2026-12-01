@@ -1,7 +1,7 @@
 // Service Worker لموقع تلاوة وذكر:
 // 1) يجعل الموقع قابلًا للتثبيت كتطبيق ويعمل بدون إنترنت للصفحات التي فُتحت من قبل
 // 2) يعرض تنبيهات مواقيت الصلاة
-const VERSION = "telawa-v1";
+const VERSION = "telawa-v2";
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 const DATA = `${VERSION}-data`;
@@ -50,7 +50,11 @@ self.addEventListener("fetch", (event) => {
   if (req.mode === "navigate") {
     event.respondWith(
       fetch(req)
-        .then((res) => putInCache(SHELL, "/", res))
+        .then(async (res) => {
+          // لو الخادم رجّع خطأ (مثل 404) نعرض الصفحة الرئيسية المحفوظة ويتولى الموقع فتح الرابط الصحيح
+          if (!res.ok) return (await caches.match("/")) || res;
+          return putInCache(SHELL, "/", res);
+        })
         .catch(() => caches.match("/").then((r) => r || caches.match(req)))
     );
     return;

@@ -122,8 +122,10 @@
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: 1fr;
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
 }
 
 .footer h3 {
@@ -164,12 +166,9 @@
   border-top: 1px solid var(--border);
 }
 
-@media (max-width: 800px) {
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .footer-grid > div:first-child {
-    grid-column: 1 / -1;
+@media (max-width: 600px) {
+  .footer-bottom {
+    justify-content: center;
+    text-align: center;
   }
 }
