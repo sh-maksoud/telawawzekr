@@ -181,6 +181,28 @@
   .mushaf {
     padding: 14px;
   }
+
+  .ayah-actions {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+  }
+
+  .ayah-actions .btn {
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    min-height: 44px;
+    white-space: normal;
+    text-align: center;
+    border-radius: 10px;
+  }
+
+  .ayah-actions .aa-ic {
+    font-size: 1rem;
+  }
 }
 
 .font-control {

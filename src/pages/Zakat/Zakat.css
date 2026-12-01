@@ -20,7 +20,7 @@
 .zakat-rules { margin-top: 16px; }
 .zakat-rules ol { margin: 0; padding-inline-start: 22px; line-height: 2; }
 @media (max-width: 900px) {
-  .zakat-layout { grid-template-columns: 1fr; }
+  .zakat-layout { grid-template-columns: minmax(0, 1fr); }
   .zakat-result { position: static; }
 }
 .live-price { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: 0.9rem; }

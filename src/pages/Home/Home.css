@@ -262,7 +262,7 @@
   text-align: center;
 }
 
-.ayah-actions {
+.daily-card .ayah-actions, .home-ayah .ayah-actions, .ayah-actions.row {
   justify-content: center;
 }
 

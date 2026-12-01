@@ -190,19 +190,19 @@ const SurahPage = () => {
                 </p>
                 <div className="ayah-actions">
                   <button type="button" className="btn btn-sm btn-ghost" onClick={() => (playing === a.n ? stopAudio() : playAyah(a.n, false))}>
-                    {playing === a.n ? "⏹ إيقاف" : "🔊 استماع"}
+                    {playing === a.n ? <><span className="aa-ic">⏹</span><span>إيقاف</span></> : <><span className="aa-ic">🔊</span><span>استماع</span></>}
                   </button>
                   <button type="button" className="btn btn-sm btn-ghost" onClick={() => setOpenTafsir(openTafsir === a.n ? null : a.n)}>
-                    📘 التفسير
+                    <span className="aa-ic">📘</span><span>التفسير</span>
                   </button>
                   <button type="button" className="btn btn-sm btn-ghost" onClick={() => bookmark(a.n)}>
-                    {isMarked ? "✕ إلغاء الموضع" : "🔖 حفظ الموضع"}
+                    {isMarked ? <><span className="aa-ic">✕</span><span>إلغاء الحفظ</span></> : <><span className="aa-ic">🔖</span><span>حفظ الموضع</span></>}
                   </button>
                   <button type="button" className="btn btn-sm btn-ghost" onClick={() => copy(`${a.text} [${info?.name || ""}: ${a.n}]`)}>
-                    📋 نسخ
+                    <span className="aa-ic">📋</span><span>نسخ</span>
                   </button>
                   <button type="button" className="btn btn-sm btn-ghost" onClick={() => share(`${a.text}\n[سورة ${info?.name || ""}: ${a.n}]`)}>
-                    📤 مشاركة
+                    <span className="aa-ic">📤</span><span>مشاركة</span>
                   </button>
                 </div>
                 {tafsirOpen && (

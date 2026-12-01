@@ -177,7 +177,7 @@
 .side-item.active .dhikr-today { background: rgba(255, 255, 255, 0.25); color: #fff; }
 .add-dhikr { display: flex; gap: 8px; margin-top: 12px; }
 .add-dhikr .input { flex: 1; min-width: 0; }
-.week-chart {
+.sebha-week {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 6px;

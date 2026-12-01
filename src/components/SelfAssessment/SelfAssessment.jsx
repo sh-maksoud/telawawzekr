@@ -105,7 +105,7 @@ const SelfAssessment = () => {
 
       <div className="card" style={{ marginTop: 16 }}>
         <div className="card-title">📊 آخر 7 أيام</div>
-        <div className="week-chart">
+        <div className="sa-week">
           {lastDays(7).map((d) => {
             const k = todayKey(d);
             const v = Math.round((ALL.filter((x) => (history[k] || {})[x]).length / ALL.length) * 100);

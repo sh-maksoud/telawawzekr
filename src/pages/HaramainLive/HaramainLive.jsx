@@ -68,7 +68,7 @@ const HaramainLive = () => {
 
       <section className="card live-card">
         <div className="live-head">
-          <span className="live-dot">مباشر</span>
+          <span className="live-badge">مباشر</span>
           <h2>{current.title}</h2>
         </div>
         <div className="video-wrap live-video">

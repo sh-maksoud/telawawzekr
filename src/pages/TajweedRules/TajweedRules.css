@@ -93,5 +93,5 @@
 .tq-feedback p { margin: 6px 0 10px; }
 .tq-result { text-align: center; justify-items: center; }
 .tq-score { font-size: 3rem; font-weight: 800; color: var(--primary); }
-.link-btn { background: none; border: 0; color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.link-btn { display: inline-block; min-height: 36px; padding: 6px 4px; background: none; border: 0; color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
 .tajweed-hint { margin-top: 12px; }

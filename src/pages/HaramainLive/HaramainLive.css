@@ -26,7 +26,7 @@
 
 .live-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .live-head h2 { margin: 0; font-size: 1.25rem; color: var(--primary); }
-.live-dot {
+.live-badge {
   flex-shrink: 0;
   white-space: nowrap;
   display: inline-flex;
@@ -39,7 +39,7 @@
   font-size: 0.8rem;
   font-weight: 700;
 }
-.live-dot::before {
+.live-badge::before {
   content: "";
   width: 8px;
   height: 8px;

@@ -390,7 +390,7 @@ const Sebha = () => {
               </div>
             )}
 
-            <div className="week-chart" aria-label="تسبيحات آخر 7 أيام">
+            <div className="sebha-week" aria-label="تسبيحات آخر 7 أيام">
               {days.map((d) => (
                 <div key={d.key} className={`week-bar ${d.key === today ? "today" : ""}`} title={`${d.label}: ${d.total}`}>
                   <span className="week-val">{d.total || ""}</span>
