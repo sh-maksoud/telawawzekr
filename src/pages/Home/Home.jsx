@@ -5,7 +5,6 @@ import { sections } from "../../data/routes";
 import { ahadith, wisdoms, challenges } from "../../data/daily";
 import { dayNumber, readStore, todayKey, useLocalStorage } from "../../utils/storage";
 import { fetchTimings, formatDuration, getNextPrayer, getSavedLocation, locationLabel, PRAYERS, to12h } from "../../utils/prayer";
-import { formatGregorian, formatHijri } from "../../utils/hijri";
 import { splitBasmala, toArabicNumber } from "../../utils/quran";
 import { useDocumentTitle } from "../../components/layout/Layout";
 import { useRadio } from "../../context/RadioContext";
@@ -209,21 +208,17 @@ const Home = () => {
   const toast = useToast();
   const share = useShare();
   const lastRead = readStore("lastRead", null);
-  const now = new Date();
-
   return (
     <div className="home">
       <section className="hero">
         <div className="container hero-inner">
           <div className="hero-text">
-            <p className="hero-greeting">{greeting()} 🌿</p>
-            <h1>
-              مرحبًا بك في <span>تلاوة وذكر</span>
+            <h1 className="hero-title">
+              <span className="hero-greeting">{greeting()} 🌿</span>
+              <span className="hero-welcome">
+                مرحبًا بك في <span>تلاوة وذكر</span>
+              </span>
             </h1>
-            <p className="hero-date">
-              <strong>{formatHijri(now)}</strong>
-              <span>{formatGregorian(now)}</span>
-            </p>
             <ReminderMessages />
             <div className="row hero-actions">
               <Link to="/quran" className="btn btn-accent">

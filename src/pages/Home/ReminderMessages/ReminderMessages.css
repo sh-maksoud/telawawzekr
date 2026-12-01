@@ -7,19 +7,37 @@
   border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  min-height: 56px;
+}
+
+/* كل الأذكار في خلية واحدة فيأخذ الصندوق ارتفاع أطولها ولا يتحرك المحتوى */
+.reminder-stack {
+  flex: 1;
+  min-width: 0;
+  display: grid;
 }
 
 .reminder-text {
+  grid-area: 1 / 1;
+  align-self: center;
   margin: 0;
   font-family: var(--font-zekr);
   font-size: 1.2rem;
-  animation: reminder-fade 0.6s ease;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s;
 }
 
-@keyframes reminder-fade {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+.reminder-text.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 600px) {
+  .reminder {
+    padding: 8px 12px;
+  }
+
+  .reminder-text {
+    font-size: 1.05rem;
   }
 }

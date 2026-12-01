@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { PageHeader } from "../../components/layout/Layout";
 import { useLocalStorage } from "../../utils/storage";
+import { scrollToEl } from "../../utils/scroll";
 import "./Zakat.css";
 
 const GOLD_NISAB = 85; // جرام ذهب عيار 24
@@ -80,6 +81,13 @@ const Zakat = () => {
     stocks: "",
     debts: "",
   });
+  const [flash, setFlash] = useState(false);
+  const calculate = () => {
+    document.activeElement?.blur?.();
+    scrollToEl("zakat-result");
+    setFlash(true);
+    setTimeout(() => setFlash(false), 1400);
+  };
   const set = (k) => (e) => setV({ ...v, [k]: e.target.value });
   const code = v.code || "EGP";
   const [live, setLive] = useState({ loading: false, error: false, at: null });
@@ -248,9 +256,12 @@ const Zakat = () => {
               </div>
             </div>
           </section>
+          <button type="button" className="btn btn-primary zakat-calc" onClick={calculate}>
+            🧮 احسب الزكاة
+          </button>
         </div>
 
-        <aside className="card zakat-result">
+        <aside className={`card zakat-result ${flash ? "flash" : ""}`} id="zakat-result">
           <h2 className="card-title">🧮 النتيجة</h2>
           <dl>
             <div>

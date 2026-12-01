@@ -26,9 +26,14 @@ const ReminderMessages = () => {
       <span className="reminder-icon" aria-hidden="true">
         📿
       </span>
-      <p key={index} className="reminder-text">
-        {messages[index]}
-      </p>
+      {/* كل الأذكار مرصوصة في نفس المكان؛ يظهر واحد فقط فيبقى الارتفاع ثابتًا */}
+      <div className="reminder-stack">
+        {messages.map((m, i) => (
+          <p key={m} className={`reminder-text ${i === index ? "show" : ""}`} aria-hidden={i !== index}>
+            {m}
+          </p>
+        ))}
+      </div>
     </div>
   );
 };

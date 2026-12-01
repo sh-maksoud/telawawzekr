@@ -2,7 +2,7 @@
 .hero {
   background: linear-gradient(150deg, color-mix(in srgb, var(--primary-700) 70%, #000) 0%, var(--primary-600) 55%, var(--primary) 100%);
   color: #fff;
-  padding-block: 32px 64px;
+  padding-block: 32px 40px;
   position: relative;
   overflow: hidden;
 }
@@ -35,37 +35,26 @@
   align-items: center;
 }
 
+.hero-title {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.5em;
+  white-space: nowrap;
+  font-size: clamp(0.95rem, 4.1vw, 2.3rem);
+  color: #fff;
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
 .hero-greeting {
   color: #ffd977;
   font-weight: 700;
-  margin-bottom: 4px;
+  font-size: 0.8em;
 }
 
-.hero h1 {
-  font-size: clamp(1.8rem, 4vw, 2.7rem);
-  color: #fff;
-  margin-bottom: 8px;
-}
-
-.hero h1 span {
+.hero-welcome span {
   color: #ffd977;
-}
-
-.hero-date {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  align-items: baseline;
-  margin-bottom: 4px;
-}
-
-.hero-date strong {
-  font-size: 1.15rem;
-}
-
-.hero-date span {
-  opacity: 0.8;
-  font-size: 0.95rem;
 }
 
 .hero-actions {
@@ -479,7 +468,45 @@
   }
 
   .countdown {
-    font-size: 2rem;
+    font-size: 1.7rem;
+  }
+
+  .prayer-widget {
+    padding: 12px;
+  }
+
+  .next-prayer-main {
+    padding: 6px 0 8px;
+  }
+
+  .next-prayer-main strong {
+    font-size: 1.05rem;
+  }
+
+  .mini-times {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .mini-time {
+    padding: 4px 0;
+  }
+
+  .mini-time small {
+    font-size: 0.72rem;
+  }
+
+  .mini-time b {
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .hero {
+    padding-block: 20px 28px;
+  }
+
+  .hero-inner {
+    gap: 16px;
   }
 
   .quick-icon {

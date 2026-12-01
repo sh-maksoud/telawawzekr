@@ -160,10 +160,19 @@ const Azkar = () => {
     <div className="container container-narrow page">
       <PageHeader />
 
-      <div className="tabs">
+      <div className="azkar-cats" role="tablist" aria-label="أقسام الأذكار">
         {azkarCategories.map((c) => (
-          <button key={c.id} type="button" className={`tab ${c.id === category.id ? "active" : ""}`} onClick={() => setCatId(c.id)}>
-            {c.icon} {c.title}
+          <button
+            key={c.id}
+            type="button"
+            role="tab"
+            aria-selected={c.id === category.id}
+            className={`azkar-cat ${c.id === category.id ? "active" : ""}`}
+            onClick={() => setCatId(c.id)}
+            title={c.title}
+          >
+            <span className="azkar-cat-icon" aria-hidden="true">{c.icon}</span>
+            <span className="azkar-cat-name">{c.title.replace(/^أذكار\s+/, "")}</span>
           </button>
         ))}
       </div>
@@ -178,7 +187,7 @@ const Azkar = () => {
               {category.hint}
             </p>
           </div>
-          <div className="row" style={{ gap: 6 }}>
+          <div className="azkar-actions">
             {hasAudio &&
               (playing !== null ? (
                 <button type="button" className="btn btn-sm btn-danger" onClick={stopAudio}>
@@ -198,7 +207,7 @@ const Azkar = () => {
                   radio.play({ name: `إذاعة ${category.title}`, url: category.stream });
                 }}
               >
-                {streamActive ? "⏹ إيقاف" : `📻 ${category.title} كاملة (بث صوتي)`}
+                {streamActive ? "⏹ إيقاف البث" : "📻 بث صوتي متواصل"}
               </button>
             )}
             <button type="button" className="btn btn-sm btn-outline" onClick={() => setCounts({})}>
@@ -218,7 +227,7 @@ const Azkar = () => {
         <div id="azkar-full" className="card azkar-full">
           <div className="row row-between" style={{ gap: 8 }}>
             <strong>🎧 {category.title} كاملة (تسجيل صوتي)</strong>
-            <div className="tabs" style={{ margin: 0 }}>
+            <div className="tabs azkar-reciters" style={{ margin: 0 }}>
               {category.full.map((f, i) => (
                 <button key={f.url} type="button" className={`tab ${i === fullIdx ? "active" : ""}`} onClick={() => setFullIdx(i)}>
                   {f.name}

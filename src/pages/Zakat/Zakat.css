@@ -28,3 +28,10 @@
 .karat-item { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 .karat-item small { color: var(--muted); font-weight: 700; }
 .karat-item strong { color: var(--text); font-size: 1rem; }
+
+.zakat-calc { width: 100%; min-height: 50px; font-size: 1.05rem; margin-top: 4px; }
+.zakat-result.flash { animation: zakat-flash 1.4s ease; }
+@keyframes zakat-flash {
+  0%, 100% { box-shadow: var(--shadow); }
+  30% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 60%, transparent); }
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRadio } from "../../context/RadioContext";
 import { PageHeader } from "../../components/layout/Layout";
+import { scrollToEl } from "../../utils/scroll";
 import "./TajweedRules.css";
 
 // أحكام التجويد برواية حفص عن عاصم، مع أمثلة من القرآن الكريم
@@ -361,16 +362,18 @@ const TajweedRules = () => {
                 setMode("learn");
                 setG(i);
                 setR(0);
+                setTimeout(() => scrollToEl("tajweed-content"), 60);
               }}
             >
               {x.group}
             </button>
           ))}
-          <button type="button" className={`side-item tq-side ${mode === "quiz" ? "active" : ""}`} onClick={() => setMode("quiz")}>
+          <button type="button" className={`side-item tq-side ${mode === "quiz" ? "active" : ""}`} onClick={() => { setMode("quiz"); setTimeout(() => scrollToEl("tajweed-content"), 60); }}>
             📝 اختبر نفسك
           </button>
         </nav>
 
+        <div id="tajweed-content" style={{ minWidth: 0 }}>
         {mode === "quiz" ? (
           <section>
             <h2 className="card-title" style={{ fontSize: "1.3rem" }}>📝 اختبر نفسك</h2>
@@ -386,13 +389,13 @@ const TajweedRules = () => {
           {group.rules.length > 1 && (
             <div className="tabs">
               {group.rules.map((x, i) => (
-                <button key={x.title} type="button" className={`tab ${i === r ? "active" : ""}`} onClick={() => setR(i)}>
+                <button key={x.title} type="button" className={`tab ${i === r ? "active" : ""}`} onClick={() => { setR(i); setTimeout(() => scrollToEl("tajweed-rule"), 60); }}>
                   {x.title}
                 </button>
               ))}
             </div>
           )}
-          <article className="card">
+          <article className="card" id="tajweed-rule">
             <h3 className="tajweed-title">{rule.title}</h3>
             <p>
               <span className="chip chip-accent">الحروف: {rule.letters}</span>
@@ -442,9 +445,10 @@ const TajweedRules = () => {
             </div>
             <audio ref={audioRef} onEnded={() => setPlaying(null)} preload="none" hidden />
           </article>
-          <p className="muted tajweed-hint">بعد المذاكرة جرّب <button type="button" className="link-btn" onClick={() => setMode("quiz")}>📝 اختبر نفسك</button> للتأكد من فهمك.</p>
+          <p className="muted tajweed-hint">بعد المذاكرة جرّب <button type="button" className="link-btn" onClick={() => { setMode("quiz"); setTimeout(() => scrollToEl("tajweed-content"), 60); }}>📝 اختبر نفسك</button> للتأكد من فهمك.</p>
         </section>
         )}
+        </div>
       </div>
     </div>
   );

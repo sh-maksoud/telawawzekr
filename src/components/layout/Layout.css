@@ -177,3 +177,8 @@
     text-align: center;
   }
 }
+
+.footer-dedic {
+  color: var(--accent);
+  font-weight: 800;
+}

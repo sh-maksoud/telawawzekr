@@ -110,57 +110,86 @@ const readPositions = () => {
   }
 };
 
+// المواضع محفوظة في الذاكرة وتُنسخ إلى sessionStorage لتبقى بعد تحديث الصفحة
+const positions = readPositions();
+let persistTimer;
+let restoring = false;
+let appStarted = false;
+const storeKey = (loc) => (loc.key === "default" ? `default:${loc.pathname}${loc.search}` : loc.key);
+const persistPositions = () => {
+  clearTimeout(persistTimer);
+  persistTimer = setTimeout(() => {
+    const keys = Object.keys(positions);
+    if (keys.length > 60) keys.slice(0, keys.length - 60).forEach((k) => delete positions[k]);
+    try {
+      sessionStorage.setItem(SCROLL_KEY, JSON.stringify(positions));
+    } catch {
+      /* تجاهل */
+    }
+  }, 150);
+};
+
 export const ScrollToTop = () => {
   const location = useLocation();
   const navType = useNavigationType();
+  // يتحدث أثناء الرسم نفسه، فأي تمرير يحدث بسبب تغيّر الصفحة لا يُحسب على الصفحة القديمة
+  const keyRef = useRef(location.key);
+  keyRef.current = location.key;
 
   useEffect(() => {
     if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
   }, []);
 
-  // حفظ موضع الصفحة الحالية أثناء التمرير
+  // حفظ موضع الصفحة الحالية أثناء التمرير فقط (وليس عند مغادرتها)
   useEffect(() => {
-    let t;
-    const write = () => {
-      const all = readPositions();
-      all[location.key] = window.scrollY;
-      const keys = Object.keys(all);
-      if (keys.length > 60) delete all[keys[0]];
-      try {
-        sessionStorage.setItem(SCROLL_KEY, JSON.stringify(all));
-      } catch {
-        /* تجاهل */
-      }
-    };
+    const key = location.key;
+    const sk = storeKey(location);
     const save = () => {
-      clearTimeout(t);
-      t = setTimeout(write, 120);
+      if (keyRef.current !== key || restoring) return;
+      positions[sk] = window.scrollY;
+      persistPositions();
     };
     window.addEventListener("scroll", save, { passive: true });
-    return () => {
-      clearTimeout(t);
-      write(); // حفظ الموضع الأخير قبل مغادرة الصفحة
-      window.removeEventListener("scroll", save);
-    };
+    return () => window.removeEventListener("scroll", save);
   }, [location.key]);
 
   useEffect(() => {
-    const target = navType === "POP" ? readPositions()[location.key] : undefined;
+    // الصفحة الأولى المفتوحة في التبويب ليس لها مفتاح خاص، فنميّزها بمسارها
+    const firstLoad = !appStarted;
+    appStarted = true;
+    if (firstLoad && location.key === "default") delete positions[storeKey(location)];
+    const target = navType === "POP" && !firstLoad ? positions[storeKey(location)] : undefined;
     if (!target) {
       if (!location.hash) window.scrollTo({ top: 0, behavior: "instant" });
       return undefined;
     }
-    // ننتظر حتى تُحمَّل الصفحة ويصبح طولها كافيًا ثم نرجع للموضع
+    // ننتظر حتى تُحمَّل الصفحة وبياناتها ويصبح طولها كافيًا ثم نرجع لنفس الموضع
     let tries = 0;
+    let userMoved = false;
+    restoring = true;
+    const stopOnUser = () => {
+      userMoved = true;
+    };
+    window.addEventListener("wheel", stopOnUser, { passive: true });
+    window.addEventListener("touchstart", stopOnUser, { passive: true });
+    const done = () => {
+      restoring = false;
+      clearInterval(timer);
+      window.removeEventListener("wheel", stopOnUser);
+      window.removeEventListener("touchstart", stopOnUser);
+    };
     const timer = setInterval(() => {
       tries += 1;
+      if (userMoved || tries > 100) return done();
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (maxScroll >= target - 4 || tries > 40) {
-        window.scrollTo({ top: target, behavior: "instant" });
-        if (Math.abs(window.scrollY - target) < 6 || tries > 40) clearInterval(timer);
+      window.scrollTo({ top: Math.min(target, maxScroll), behavior: "instant" });
+      if (maxScroll >= target - 4 && Math.abs(window.scrollY - target) < 6) {
+        positions[storeKey(location)] = target;
+        done();
       }
-    }, 75);
-    return () => clearInterval(timer);
+      return undefined;
+    }, 80);
+    return done;
   }, [location.key, navType, location.hash]);
 
   return null;
@@ -256,7 +285,7 @@ export const Footer = () => (
         <div>
           <h3>📖 تلاوة وذكر</h3>
           <p className="muted">
-            موقع إسلامي شامل للقرآن الكريم والأذكار ومواقيت الصلاة، صدقة جارية لروح الأستاذ عبد المقصود محمد رشاد وموتى المسلمين.
+            موقع إسلامي شامل للقرآن الكريم والأذكار ومواقيت الصلاة، صدقة جارية لروح <strong className="footer-dedic">الأستاذ عبد المقصود محمد رشاد</strong> و<strong className="footer-dedic">موتى المسلمين أجمعين</strong>.
           </p>
         </div>
       </div>

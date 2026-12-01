@@ -91,8 +91,9 @@ const IslamicNasheeds = () => {
   autoNextRef.current = autoNext;
   indexRef.current = index;
 
-  // إنشاء المشغل عند أول تشغيل
+  // إنشاء المشغل مرة واحدة؛ ويُحفظ جاهزًا ليبدأ الصوت فورًا داخل نفس ضغطة المستخدم
   const readyRef = useRef(null);
+  const loadedIdRef = useRef(null);
   const ensurePlayer = (id) => {
     if (readyRef.current) return readyRef.current;
     readyRef.current = loadYT().then(
@@ -103,14 +104,23 @@ const IslamicNasheeds = () => {
             host: "https://www.youtube-nocookie.com",
             playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
             events: {
-              onReady: (e) => resolve(e.target),
+              onReady: (e) => {
+                loadedIdRef.current = id;
+                playerRef.current = e.target;
+                playerRef.current.ready = true;
+                resolve(e.target);
+              },
               onStateChange: (e) => {
                 if (e.data === 1) setState("playing");
                 else if (e.data === 2) setState("paused");
                 else if (e.data === 3) setState("loading");
                 else if (e.data === 0) {
                   setState("paused");
-                  if (autoNextRef.current) setIndex((i) => (i + 1) % nasheeds.length);
+                  if (autoNextRef.current) {
+                    const next = (indexRef.current + 1) % nasheeds.length;
+                    setIndex(next);
+                    startVideo(next);
+                  }
                 }
               },
               onError: () => setState("error"),
@@ -121,20 +131,32 @@ const IslamicNasheeds = () => {
     return readyRef.current;
   };
 
-  const playIndex = async (i) => {
+  const startVideo = (i) => {
+    const p = playerRef.current;
+    const id = nasheeds[i].id;
+    if (loadedIdRef.current !== id) {
+      loadedIdRef.current = id;
+      p.loadVideoById(id); // يبدأ التشغيل تلقائيًا
+    } else {
+      p.playVideo();
+    }
+  };
+
+  const playIndex = (i) => {
     if (radio?.station) radio.stop();
     setIndex(i);
     setState("loading");
-    const p = await ensurePlayer(nasheeds[i].id);
-    if (p.getVideoData?.().video_id !== nasheeds[i].id) p.loadVideoById(nasheeds[i].id);
-    else p.playVideo();
+    // لو المشغل جاهز نشغّل فورًا (بدون انتظار) حتى لا يمنع المتصفح التشغيل على الجوال
+    if (playerRef.current?.ready) return startVideo(i);
+    return ensurePlayer(nasheeds[i].id).then(() => startVideo(i));
   };
 
-  // الانتقال التلقائي للنشيد التالي
+  // لو تأخر التحميل كثيرًا نُظهر رسالة مع خيار المحاولة مرة أخرى
   useEffect(() => {
-    const p = playerRef.current;
-    if (p?.loadVideoById && p.getVideoData?.().video_id !== current.id) p.loadVideoById(current.id);
-  }, [current.id]);
+    if (state !== "loading") return undefined;
+    const t = setTimeout(() => setState((st) => (st === "loading" ? "error" : st)), 15000);
+    return () => clearTimeout(t);
+  }, [state, index]);
 
   // تحديث شريط التقدم
   useEffect(() => {
@@ -149,6 +171,13 @@ const IslamicNasheeds = () => {
 
   // تجهيز المشغل مسبقًا حتى يبدأ الصوت فور الضغط
   useEffect(() => {
+    ["https://www.youtube-nocookie.com", "https://www.youtube.com", "https://i.ytimg.com", "https://www.google.com"].forEach((href) => {
+      if (document.querySelector(`link[rel="preconnect"][href="${href}"]`)) return;
+      const l = document.createElement("link");
+      l.rel = "preconnect";
+      l.href = href;
+      document.head.appendChild(l);
+    });
     ensurePlayer(nasheeds[0].id).catch(() => {});
     return () => playerRef.current?.destroy?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -215,7 +244,7 @@ const IslamicNasheeds = () => {
             </button>
           </div>
 
-          {state === "error" && <p className="alert alert-danger small">تعذر تشغيل هذا النشيد الآن، جرّب نشيدًا آخر.</p>}
+          {state === "error" && <p className="alert alert-danger small">تعذر تشغيل هذا النشيد الآن (قد يكون الإنترنت بطيئًا). اضغط ▶ للمحاولة مرة أخرى أو جرّب نشيدًا آخر.</p>}
 
           <div className="audio-options">
             <label className="small">

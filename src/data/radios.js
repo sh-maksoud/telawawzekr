@@ -10,6 +10,9 @@ export const FEATURED_RADIOS = [
   { name: "سورة الملك", url: Q("Surah_Al-Mulk"), icon: "⭐" },
   { name: "آيات السكينة", url: Q("sakeenah"), icon: "🌿" },
   { name: "تراتيل قصيرة متميزة", url: Q("tarateel"), icon: "✨" },
+  { name: "إذاعة الرقية الشرعية", url: "https://backup.qurango.net/radio/roqiah", icon: "🛡️" },
+  { name: "إذاعة أذكار الصباح", url: "https://backup.qurango.net/radio/athkar_sabah", icon: "🌅" },
+  { name: "إذاعة أذكار المساء", url: "https://backup.qurango.net/radio/athkar_masa", icon: "🌇" },
 ];
 
 // قائمة مختارة لمشاهير القراء

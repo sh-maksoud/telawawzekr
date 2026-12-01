@@ -162,7 +162,6 @@ const SurahPage = () => {
             −
           </button>
           <span className="font-label">
-            <span className="font-aa">أ</span>
             {Math.round((fontSize / 1.6) * 100)}٪
           </span>
           <button type="button" onClick={() => setFontSize((f) => Math.min(3, +(f + 0.15).toFixed(2)))} aria-label="تكبير الخط" disabled={fontSize >= 3}>
